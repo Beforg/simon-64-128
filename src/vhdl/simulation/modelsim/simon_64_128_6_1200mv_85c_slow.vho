@@ -14,9 +14,9 @@
 
 -- VENDOR "Altera"
 -- PROGRAM "Quartus II 64-Bit"
--- VERSION "Version 13.0.0 Build 156 04/24/2013 SJ Web Edition"
+-- VERSION "Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
 
--- DATE "11/26/2026 08:51:33"
+-- DATE "11/26/2026 19:58:35"
 
 -- 
 -- Device: Altera EP3C25F324C6 Package FBGA324
@@ -667,15 +667,15 @@ SIGNAL \reg_y~28_combout\ : std_logic;
 SIGNAL \u_round|x_out[4]~4_combout\ : std_logic;
 SIGNAL \plaintext[36]~input_o\ : std_logic;
 SIGNAL reg_y : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_key|k3_out\ : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_round|x_out\ : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_k0 : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_k1 : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_key|rot1\ : std_logic_vector(31 DOWNTO 0);
 SIGNAL reg_x : std_logic_vector(31 DOWNTO 0);
 SIGNAL reg_k3 : std_logic_vector(31 DOWNTO 0);
 SIGNAL reg_k2 : std_logic_vector(31 DOWNTO 0);
-SIGNAL reg_k1 : std_logic_vector(31 DOWNTO 0);
-SIGNAL reg_k0 : std_logic_vector(31 DOWNTO 0);
 SIGNAL \u_ctrl|round_reg\ : std_logic_vector(5 DOWNTO 0);
-SIGNAL \u_key|rot1\ : std_logic_vector(31 DOWNTO 0);
-SIGNAL \u_key|k3_out\ : std_logic_vector(31 DOWNTO 0);
-SIGNAL \u_round|x_out\ : std_logic_vector(31 DOWNTO 0);
 SIGNAL \ALT_INV_rst~inputclkctrl_outclk\ : std_logic;
 SIGNAL \u_ctrl|ALT_INV_state.INICIO~q\ : std_logic;
 SIGNAL \u_ctrl|ALT_INV_state.PRONTO~q\ : std_logic;
