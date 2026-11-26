@@ -1,6 +1,0 @@
-
-State Machine - |simon_top_v1|simon_ctrl:u_ctrl|state
-Name state.PRONTO state.CALCULO state.INICIO 
-state.INICIO 0 0 0 
-state.CALCULO 0 1 1 
-state.PRONTO 1 0 1 
