@@ -1,6 +1,6 @@
 Flow report for simon_64_128
-Wed Nov 25 22:21:05 2026
-Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+Thu Nov 26 08:51:35 2026
+Quartus II 64-Bit Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
 
 
 ---------------------
@@ -37,26 +37,26 @@ applicable agreement for further details.
 
 
 
-+--------------------------------------------------------------------------------------+
-; Flow Summary                                                                         ;
-+------------------------------------+-------------------------------------------------+
-; Flow Status                        ; Successful - Wed Nov 25 22:21:05 2026           ;
-; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
-; Revision Name                      ; simon_64_128                                    ;
-; Top-level Entity Name              ; simon_top_v1                                    ;
-; Family                             ; Cyclone III                                     ;
-; Device                             ; EP3C25F324C6                                    ;
-; Timing Models                      ; Final                                           ;
-; Total logic elements               ; 313 / 24,624 ( 1 % )                            ;
-;     Total combinational functions  ; 278 / 24,624 ( 1 % )                            ;
-;     Dedicated logic registers      ; 201 / 24,624 ( < 1 % )                          ;
-; Total registers                    ; 201                                             ;
-; Total pins                         ; 167 / 216 ( 77 % )                              ;
-; Total virtual pins                 ; 0                                               ;
-; Total memory bits                  ; 0 / 608,256 ( 0 % )                             ;
-; Embedded Multiplier 9-bit elements ; 0 / 132 ( 0 % )                                 ;
-; Total PLLs                         ; 0 / 4 ( 0 % )                                   ;
-+------------------------------------+-------------------------------------------------+
++---------------------------------------------------------------------------------+
+; Flow Summary                                                                    ;
++------------------------------------+--------------------------------------------+
+; Flow Status                        ; Successful - Thu Nov 26 08:51:35 2026      ;
+; Quartus II 64-Bit Version          ; 13.0.0 Build 156 04/24/2013 SJ Web Edition ;
+; Revision Name                      ; simon_64_128                               ;
+; Top-level Entity Name              ; simon_top_v1                               ;
+; Family                             ; Cyclone III                                ;
+; Device                             ; EP3C25F324C6                               ;
+; Timing Models                      ; Final                                      ;
+; Total logic elements               ; 313 / 24,624 ( 1 % )                       ;
+;     Total combinational functions  ; 278 / 24,624 ( 1 % )                       ;
+;     Dedicated logic registers      ; 201 / 24,624 ( < 1 % )                     ;
+; Total registers                    ; 201                                        ;
+; Total pins                         ; 167 / 216 ( 77 % )                         ;
+; Total virtual pins                 ; 0                                          ;
+; Total memory bits                  ; 0 / 608,256 ( 0 % )                        ;
+; Embedded Multiplier 9-bit elements ; 0 / 132 ( 0 % )                            ;
+; Total PLLs                         ; 0 / 4 ( 0 % )                              ;
++------------------------------------+--------------------------------------------+
 
 
 +-----------------------------------------+
@@ -64,7 +64,7 @@ applicable agreement for further details.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/25/2026 22:20:49 ;
+; Start date & time ; 11/26/2026 08:50:56 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; simon_64_128        ;
 +-------------------+---------------------+
@@ -75,7 +75,7 @@ applicable agreement for further details.
 +-------------------------------------+---------------------------------------+---------------+--------------+----------------+
 ; Assignment Name                     ; Value                                 ; Default Value ; Entity Name  ; Section Id     ;
 +-------------------------------------+---------------------------------------+---------------+--------------+----------------+
-; COMPILER_SIGNATURE_ID               ; 0.179565604960133                     ; --            ; --           ; --             ;
+; COMPILER_SIGNATURE_ID               ; 8796750177965.179569025601748         ; --            ; --           ; --             ;
 ; EDA_OUTPUT_DATA_FORMAT              ; Vhdl                                  ; --            ; --           ; eda_simulation ;
 ; EDA_SIMULATION_TOOL                 ; ModelSim-Altera (VHDL)                ; <None>        ; --           ; --             ;
 ; MAX_CORE_JUNCTION_TEMP              ; 85                                    ; --            ; --           ; --             ;
@@ -96,26 +96,26 @@ applicable agreement for further details.
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name               ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis      ; 00:00:01     ; 1.0                     ; 584 MB              ; 00:00:02                           ;
-; Fitter                    ; 00:00:08     ; 1.0                     ; 745 MB              ; 00:00:07                           ;
-; Assembler                 ; 00:00:01     ; 1.0                     ; 520 MB              ; 00:00:01                           ;
-; TimeQuest Timing Analyzer ; 00:00:02     ; 1.0                     ; 537 MB              ; 00:00:01                           ;
-; EDA Netlist Writer        ; 00:00:00     ; 1.0                     ; 782 MB              ; 00:00:01                           ;
-; Total                     ; 00:00:12     ; --                      ; --                  ; 00:00:12                           ;
+; Analysis & Synthesis      ; 00:00:07     ; 1.0                     ; 472 MB              ; 00:00:06                           ;
+; Fitter                    ; 00:00:14     ; 1.0                     ; 691 MB              ; 00:00:13                           ;
+; Assembler                 ; 00:00:04     ; 1.0                     ; 408 MB              ; 00:00:04                           ;
+; TimeQuest Timing Analyzer ; 00:00:05     ; 1.0                     ; 436 MB              ; 00:00:04                           ;
+; EDA Netlist Writer        ; 00:00:03     ; 1.0                     ; 374 MB              ; 00:00:03                           ;
+; Total                     ; 00:00:33     ; --                      ; --                  ; 00:00:30                           ;
 +---------------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
-+----------------------------------------------------------------------------------------------------+
-; Flow OS Summary                                                                                    ;
-+---------------------------+-------------------------+----------------+------------+----------------+
-; Module Name               ; Machine Hostname        ; OS Name        ; OS Version ; Processor type ;
-+---------------------------+-------------------------+----------------+------------+----------------+
-; Analysis & Synthesis      ; bruno-forgiarini-B450MH ; Ubuntu 24.04.5 ; 24         ; x86_64         ;
-; Fitter                    ; bruno-forgiarini-B450MH ; Ubuntu 24.04.5 ; 24         ; x86_64         ;
-; Assembler                 ; bruno-forgiarini-B450MH ; Ubuntu 24.04.5 ; 24         ; x86_64         ;
-; TimeQuest Timing Analyzer ; bruno-forgiarini-B450MH ; Ubuntu 24.04.5 ; 24         ; x86_64         ;
-; EDA Netlist Writer        ; bruno-forgiarini-B450MH ; Ubuntu 24.04.5 ; 24         ; x86_64         ;
-+---------------------------+-------------------------+----------------+------------+----------------+
++----------------------------------------------------------------------------------------+
+; Flow OS Summary                                                                        ;
++---------------------------+------------------+-----------+------------+----------------+
+; Module Name               ; Machine Hostname ; OS Name   ; OS Version ; Processor type ;
++---------------------------+------------------+-----------+------------+----------------+
+; Analysis & Synthesis      ; Win7PDII         ; Windows 7 ; 6.1        ; x86_64         ;
+; Fitter                    ; Win7PDII         ; Windows 7 ; 6.1        ; x86_64         ;
+; Assembler                 ; Win7PDII         ; Windows 7 ; 6.1        ; x86_64         ;
+; TimeQuest Timing Analyzer ; Win7PDII         ; Windows 7 ; 6.1        ; x86_64         ;
+; EDA Netlist Writer        ; Win7PDII         ; Windows 7 ; 6.1        ; x86_64         ;
++---------------------------+------------------+-----------+------------+----------------+
 
 
 ------------
