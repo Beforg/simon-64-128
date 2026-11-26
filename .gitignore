@@ -1,0 +1,77 @@
+
+# ==========================================
+# QUARTUS II 13.0
+# ==========================================
+
+# Bancos de dados gerados pelo Quartus
+db/
+incremental_db/
+greybox_tmp/
+
+# Arquivos de saída da compilação
+output_files/
+
+# Arquivos temporários e de configuração local
+*.qws
+*.qmsg
+*.smsg
+*.jdi
+*.bak
+*.tmp
+
+# Arquivos gerados durante síntese e implementação
+*.sof
+*.pof
+*.jic
+*.rbf
+*.rpd
+*.map
+*.fit
+*.sta
+*.pin
+*.qdb
+*.qxp
+
+# Relatórios gerados
+*.rpt
+*.summary
+
+# Logs
+*.log
+*.jou
+
+# ==========================================
+# MODELSIM 13.0
+# ==========================================
+
+# Bibliotecas de simulação compiladas
+work/
+work_lib/
+modelsim_lib/
+libraries/
+
+# Arquivos de simulação gerados
+transcript
+vsim.wlf
+*.wlf
+*.vcd
+*.vstf
+
+# Arquivos temporários
+*.bak
+*.tmp
+
+# ==========================================
+# SISTEMA OPERACIONAL / EDITOR
+# ==========================================
+
+# Linux
+*~
+.directory
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
