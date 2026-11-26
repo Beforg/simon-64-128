@@ -25,8 +25,8 @@ begin
     -- Comparador (= 43)
     round_fim <= '1' when round_reg = to_unsigned(43, 6) else '0';
 
-    -- Registrador de estado da FSM e Contador ROUND
-    process(clk, rst)
+    -- Registrador de Estado + Contador de Rodadas
+    p_seq : process(clk, rst)
     begin
         if rst = '1' then
             state     <= INICIO;
@@ -41,12 +41,34 @@ begin
                 end if;
             end if;
         end if;
-    end process;
+    end process p_seq;
 
-    -- Lógica de próximo estado e saídas
-    process(state, start, round_fim)
+    -- Lógica de Próximo Estado
+    p_next_state : process(state, start, round_fim)
     begin
         next_state <= state;
+
+        case state is
+            when INICIO =>
+                if start = '1' then
+                    next_state <= CALCULO;
+                end if;
+
+            when CALCULO =>
+                if round_fim = '1' then
+                    next_state <= PRONTO;
+                end if;
+
+            when PRONTO =>
+                if start = '1' then
+                    next_state <= INICIO;
+                end if;
+        end case;
+    end process p_next_state;
+
+    -- Lógica de Saídas (Moore)
+    p_outputs : process(state)
+    begin
         s_sel_init <= '0';
         s_enable   <= '0';
         done       <= '0';
@@ -56,27 +78,18 @@ begin
                 s_sel_init <= '1';
                 s_enable   <= '1';
                 done       <= '0';
-                if start = '1' then
-                    next_state <= CALCULO;
-                end if;
 
             when CALCULO =>
                 s_sel_init <= '0';
                 s_enable   <= '1';
                 done       <= '0';
-                if round_fim = '1' then
-                    next_state <= PRONTO;
-                end if;
 
             when PRONTO =>
                 s_sel_init <= '0';
                 s_enable   <= '0';
                 done       <= '1';
-                if start = '1' then
-                    next_state <= INICIO;
-                end if;
         end case;
-    end process;
+    end process p_outputs;
 
     sel_init <= s_sel_init;
     enable   <= s_enable;
