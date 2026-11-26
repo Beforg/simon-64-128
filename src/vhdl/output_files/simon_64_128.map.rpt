@@ -1,6 +1,6 @@
 Analysis & Synthesis report for simon_64_128
-Wed Nov 25 22:20:51 2026
-Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+Thu Nov 26 08:51:03 2026
+Quartus II 64-Bit Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
 
 
 ---------------------
@@ -40,24 +40,24 @@ applicable agreement for further details.
 
 
 
-+--------------------------------------------------------------------------------------+
-; Analysis & Synthesis Summary                                                         ;
-+------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed Nov 25 22:20:51 2026           ;
-; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
-; Revision Name                      ; simon_64_128                                    ;
-; Top-level Entity Name              ; simon_top_v1                                    ;
-; Family                             ; Cyclone III                                     ;
-; Total logic elements               ; 278                                             ;
-;     Total combinational functions  ; 278                                             ;
-;     Dedicated logic registers      ; 201                                             ;
-; Total registers                    ; 201                                             ;
-; Total pins                         ; 167                                             ;
-; Total virtual pins                 ; 0                                               ;
-; Total memory bits                  ; 0                                               ;
-; Embedded Multiplier 9-bit elements ; 0                                               ;
-; Total PLLs                         ; 0                                               ;
-+------------------------------------+-------------------------------------------------+
++---------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                    ;
++------------------------------------+--------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Thu Nov 26 08:51:03 2026      ;
+; Quartus II 64-Bit Version          ; 13.0.0 Build 156 04/24/2013 SJ Web Edition ;
+; Revision Name                      ; simon_64_128                               ;
+; Top-level Entity Name              ; simon_top_v1                               ;
+; Family                             ; Cyclone III                                ;
+; Total logic elements               ; 278                                        ;
+;     Total combinational functions  ; 278                                        ;
+;     Dedicated logic registers      ; 201                                        ;
+; Total registers                    ; 201                                        ;
+; Total pins                         ; 167                                        ;
+; Total virtual pins                 ; 0                                          ;
+; Total memory bits                  ; 0                                          ;
+; Embedded Multiplier 9-bit elements ; 0                                          ;
+; Total PLLs                         ; 0                                          ;
++------------------------------------+--------------------------------------------+
 
 
 +----------------------------------------------------------------------------------------------------------------------+
@@ -153,21 +153,21 @@ Parallel compilation was disabled, but you have multiple processors available. E
 +----------------------------+--------+
 ; Processors                 ; Number ;
 +----------------------------+--------+
-; Number detected on machine ; 12     ;
+; Number detected on machine ; 3      ;
 ; Maximum allowed            ; 1      ;
 +----------------------------+--------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                          ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                                                   ; Library ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------+---------+
-; simon_top_v1.vhd                 ; yes             ; User VHDL File  ; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simon_top_v1.vhd   ;         ;
-; simon_round.vhd                  ; yes             ; User VHDL File  ; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simon_round.vhd    ;         ;
-; simon_key_step.vhd               ; yes             ; User VHDL File  ; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simon_key_step.vhd ;         ;
-; simon_ctrl.vhd                   ; yes             ; User VHDL File  ; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simon_ctrl.vhd     ;         ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------+---------+
++------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                       ;
++----------------------------------+-----------------+-----------------+---------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                ; Library ;
++----------------------------------+-----------------+-----------------+---------------------------------------------+---------+
+; simon_top_v1.vhd                 ; yes             ; User VHDL File  ; Z:/simon-64-128/src/vhdl/simon_top_v1.vhd   ;         ;
+; simon_round.vhd                  ; yes             ; User VHDL File  ; Z:/simon-64-128/src/vhdl/simon_round.vhd    ;         ;
+; simon_key_step.vhd               ; yes             ; User VHDL File  ; Z:/simon-64-128/src/vhdl/simon_key_step.vhd ;         ;
+; simon_ctrl.vhd                   ; yes             ; User VHDL File  ; Z:/simon-64-128/src/vhdl/simon_ctrl.vhd     ;         ;
++----------------------------------+-----------------+-----------------+---------------------------------------------+---------+
 
 
 +------------------------------------------------------------------------------+
@@ -205,10 +205,10 @@ Parallel compilation was disabled, but you have multiple processors available. E
 +----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------+--------------+
 ; Compilation Hierarchy Node ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                ; Library Name ;
 +----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------+--------------+
-; |simon_top_v1              ; 278 (134)         ; 201 (192)    ; 0           ; 0            ; 0       ; 0         ; 167  ; 0            ; |simon_top_v1                      ; work         ;
-;    |simon_ctrl:u_ctrl|     ; 12 (12)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |simon_top_v1|simon_ctrl:u_ctrl    ; work         ;
-;    |simon_key_step:u_key|  ; 68 (68)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |simon_top_v1|simon_key_step:u_key ; work         ;
-;    |simon_round:u_round|   ; 64 (64)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |simon_top_v1|simon_round:u_round  ; work         ;
+; |simon_top_v1              ; 278 (134)         ; 201 (192)    ; 0           ; 0            ; 0       ; 0         ; 167  ; 0            ; |simon_top_v1                      ;              ;
+;    |simon_ctrl:u_ctrl|     ; 12 (12)           ; 9 (9)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |simon_top_v1|simon_ctrl:u_ctrl    ;              ;
+;    |simon_key_step:u_key|  ; 68 (68)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |simon_top_v1|simon_key_step:u_key ;              ;
+;    |simon_round:u_round|   ; 64 (64)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |simon_top_v1|simon_round:u_round  ;              ;
 +----------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -258,7 +258,7 @@ Encoding Type:  One-Hot
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:00     ;
+; Top            ; 00:00:02     ;
 +----------------+--------------+
 
 
@@ -267,8 +267,8 @@ Encoding Type:  One-Hot
 +-------------------------------+
 Info: *******************************************************************
 Info: Running Quartus II 64-Bit Analysis & Synthesis
-    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
-    Info: Processing started: Wed Nov 25 22:20:49 2026
+    Info: Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
+    Info: Processing started: Thu Nov 26 08:50:55 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off simon_64_128 -c simon_64_128
 Warning (20028): Parallel compilation is not licensed and has been disabled
 Info (12021): Found 2 design units, including 1 entities, in source file simon_top_v1.vhd
@@ -776,9 +776,9 @@ Info (21057): Implemented 445 device resources after synthesis - the final resou
     Info (21059): Implemented 65 output pins
     Info (21061): Implemented 278 logic cells
 Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 482 warnings
-    Info: Peak virtual memory: 623 megabytes
-    Info: Processing ended: Wed Nov 25 22:20:51 2026
-    Info: Elapsed time: 00:00:02
-    Info: Total CPU time (on all processors): 00:00:02
+    Info: Peak virtual memory: 472 megabytes
+    Info: Processing ended: Thu Nov 26 08:51:03 2026
+    Info: Elapsed time: 00:00:08
+    Info: Total CPU time (on all processors): 00:00:06
 
 

@@ -1,6 +1,6 @@
 EDA Netlist Writer report for simon_64_128
-Wed Nov 25 22:21:05 2026
-Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+Thu Nov 26 08:51:35 2026
+Quartus II 64-Bit Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
 
 
 ---------------------
@@ -36,7 +36,7 @@ applicable agreement for further details.
 +-------------------------------------------------------------------+
 ; EDA Netlist Writer Summary                                        ;
 +---------------------------+---------------------------------------+
-; EDA Netlist Writer Status ; Successful - Wed Nov 25 22:21:05 2026 ;
+; EDA Netlist Writer Status ; Successful - Thu Nov 26 08:51:35 2026 ;
 ; Revision Name             ; simon_64_128                          ;
 ; Top-level Entity Name     ; simon_top_v1                          ;
 ; Family                    ; Cyclone III                           ;
@@ -66,20 +66,20 @@ applicable agreement for further details.
 +---------------------------------------------------------------------------------------------------+------------------------+
 
 
-+---------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Simulation Generated Files                                                                                                                              ;
-+---------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Generated Files                                                                                                                                         ;
-+---------------------------------------------------------------------------------------------------------------------------------------------------------+
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_85c_slow.vho      ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_0c_slow.vho       ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_min_1200mv_0c_fast.vho     ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128.vho                        ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_85c_vhd_slow.sdo  ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_0c_vhd_slow.sdo   ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_min_1200mv_0c_vhd_fast.sdo ;
-; /home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_vhd.sdo                    ;
-+---------------------------------------------------------------------------------------------------------------------------------------------------------+
++--------------------------------------------------------------------------------------+
+; Simulation Generated Files                                                           ;
++--------------------------------------------------------------------------------------+
+; Generated Files                                                                      ;
++--------------------------------------------------------------------------------------+
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_85c_slow.vho      ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_0c_slow.vho       ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_min_1200mv_0c_fast.vho     ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128.vho                        ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_85c_vhd_slow.sdo  ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_6_1200mv_0c_vhd_slow.sdo   ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_min_1200mv_0c_vhd_fast.sdo ;
+; Z:/simon-64-128/src/vhdl/simulation/modelsim/simon_64_128_vhd.sdo                    ;
++--------------------------------------------------------------------------------------+
 
 
 +-----------------------------+
@@ -87,21 +87,21 @@ applicable agreement for further details.
 +-----------------------------+
 Info: *******************************************************************
 Info: Running Quartus II 64-Bit EDA Netlist Writer
-    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
-    Info: Processing started: Wed Nov 25 22:21:05 2026
+    Info: Version 13.0.0 Build 156 04/24/2013 SJ Web Edition
+    Info: Processing started: Thu Nov 26 08:51:32 2026
 Info: Command: quartus_eda --read_settings_files=off --write_settings_files=off simon_64_128 -c simon_64_128
-Info (204019): Generated file simon_64_128_6_1200mv_85c_slow.vho in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128_6_1200mv_0c_slow.vho in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128_min_1200mv_0c_fast.vho in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128.vho in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128_6_1200mv_85c_vhd_slow.sdo in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128_6_1200mv_0c_vhd_slow.sdo in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128_min_1200mv_0c_vhd_fast.sdo in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
-Info (204019): Generated file simon_64_128_vhd.sdo in folder "/home/bruno-forgiarini/Documentos/estudos/faculdade/5o Semestre/pd-ii/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_6_1200mv_85c_slow.vho in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_6_1200mv_0c_slow.vho in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_min_1200mv_0c_fast.vho in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128.vho in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_6_1200mv_85c_vhd_slow.sdo in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_6_1200mv_0c_vhd_slow.sdo in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_min_1200mv_0c_vhd_fast.sdo in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
+Info (204019): Generated file simon_64_128_vhd.sdo in folder "Z:/simon-64-128/src/vhdl/simulation/modelsim/" for EDA simulation tool
 Info: Quartus II 64-Bit EDA Netlist Writer was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 793 megabytes
-    Info: Processing ended: Wed Nov 25 22:21:05 2026
-    Info: Elapsed time: 00:00:00
-    Info: Total CPU time (on all processors): 00:00:01
+    Info: Peak virtual memory: 385 megabytes
+    Info: Processing ended: Thu Nov 26 08:51:35 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:03
 
 
