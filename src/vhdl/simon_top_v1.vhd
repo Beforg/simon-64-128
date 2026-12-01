@@ -17,7 +17,7 @@ entity simon_top_v1 is
 end entity simon_top_v1;
 
 architecture structural of simon_top_v1 is
-    -- Componentes
+    -- Componentes ----------------------------------------
     component simon_ctrl is
         port (
             clk      : in  std_logic;
@@ -29,7 +29,7 @@ architecture structural of simon_top_v1 is
             round    : out unsigned(5 downto 0)
         );
     end component;
-
+    -- Key Step
     component simon_key_step is
         port (
             k3_in     : in  std_logic_vector(31 downto 0);
@@ -44,7 +44,7 @@ architecture structural of simon_top_v1 is
             k0_out    : out std_logic_vector(31 downto 0)
         );
     end component;
-
+    -- Round
     component simon_round is
         port (
             x_in      : in  std_logic_vector(31 downto 0);
@@ -55,20 +55,20 @@ architecture structural of simon_top_v1 is
         );
     end component;
 
-    ----------------------------------------
+    --------------------------------------------------------------------------------
     constant SIMON_Z3 : std_logic_vector(63 downto 0) := x"FC2CE51207A635DB";
 
-    -- Sinais de controle
+    -- Sinais do controle
     signal sel_init : std_logic;
     signal enable   : std_logic;
     signal round    : unsigned(5 downto 0);
     signal z_bit    : std_logic;
 
-    -- Registradores de dados e próximos valores
+    -- Regs de dados e próximos valores
     signal reg_x, reg_y     : std_logic_vector(31 downto 0);
     signal next_x, next_y   : std_logic_vector(31 downto 0);
 
-    -- Registradores de chave e próximos valores
+    -- Regs de chave e próximos valores
     signal reg_k3, reg_k2, reg_k1, reg_k0     : std_logic_vector(31 downto 0);
     signal next_k3, next_k2, next_k1, next_k0 : std_logic_vector(31 downto 0);
     signal round_key                          : std_logic_vector(31 downto 0);
@@ -88,7 +88,7 @@ begin
     -- MUX 64x1 para extração do z_bit
     z_bit <= SIMON_Z3(to_integer(round));
 
-    -- Bloco combinacional: 1 passo do Key Schedule
+    -- Bloco combinacional Key Schedule
     u_key : simon_key_step
         port map (
             k3_in     => reg_k3,
@@ -103,7 +103,7 @@ begin
             k0_out    => next_k0
         );
 
-    -- Bloco combinacional: 1 rodada de dados
+    -- Bloco combinacional Rodada
     u_round : simon_round
         port map (
             x_in      => reg_x,
@@ -113,7 +113,7 @@ begin
             y_out     => next_y
         );
 
-    -- Registradores da Parte Operativa + Carga de chave 32 bits
+    -- Regs da Parte Operativa e carga de chave 32 bits
     process(clk, rst)
     begin
         if rst = '1' then
@@ -147,7 +147,5 @@ begin
             end if;
         end if;
     end process;
-
-    -- Saída final (64 bits)
     ciphertext <= reg_x & reg_y;
 end architecture structural;

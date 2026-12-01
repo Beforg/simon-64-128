@@ -23,10 +23,10 @@ architecture rtl of simon_key_step is
     signal rot1      : std_logic_vector(31 downto 0);
     signal z_ext     : std_logic_vector(31 downto 0);
 begin
-    -- Subchave da rodada atual
+    -- Nossa subchave da rodada atual
     round_key <= k0_in;
 
-    -- Rotações à direita e XORs reaproveitados
+    -- Rotações à direita (concatenando) e XOR reaproveitado
     rot3    <= k3_in(2 downto 0) & k3_in(31 downto 3);
     tmp_xor <= rot3 xor k1_in;
     rot1    <= tmp_xor(0) & tmp_xor(31 downto 1);

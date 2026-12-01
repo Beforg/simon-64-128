@@ -20,7 +20,7 @@ begin
     rot8 <= x_in(23 downto 0) & x_in(31 downto 24);
     rot2 <= x_in(29 downto 0) & x_in(31 downto 30);
 
-    -- Função F(x) e atualização Feistel
+    -- Função F(x) 
     f_out <= (rot1 and rot8) xor rot2;
     x_out <= y_in xor f_out xor round_key;
     y_out <= x_in;

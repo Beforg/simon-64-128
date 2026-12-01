@@ -22,11 +22,11 @@ architecture rtl of simon_ctrl is
     signal s_sel_init        : std_logic;
     signal s_enable          : std_logic;
 begin
-    -- Comparador (= 43)
+    -- Comparador
     round_fim <= '1' when round_reg = to_unsigned(43, 6) else '0';
 
     -- Registrador de Estado + Contador de Rodadas
-    p_seq : process(clk, rst)
+    process(clk, rst)
     begin
         if rst = '1' then
             state     <= INICIO;
@@ -41,10 +41,9 @@ begin
                 end if;
             end if;
         end if;
-    end process p_seq;
-
+    end process;
     -- Lógica de Próximo Estado
-    p_next_state : process(state, start, round_fim)
+    process(state, start, round_fim)
     begin
         next_state <= state;
 
@@ -64,10 +63,10 @@ begin
                     next_state <= INICIO;
                 end if;
         end case;
-    end process p_next_state;
+    end process;
 
-    -- Lógica de Saídas (Moore)
-    p_outputs : process(state)
+    -- Lógica de Saídas
+    process(state)
     begin
         s_sel_init <= '0';
         s_enable   <= '0';
@@ -89,7 +88,7 @@ begin
                 s_enable   <= '0';
                 done       <= '1';
         end case;
-    end process p_outputs;
+    end process;
 
     sel_init <= s_sel_init;
     enable   <= s_enable;
