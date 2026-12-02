@@ -1,0 +1,11082 @@
+-- Copyright (C) 1991-2013 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files from any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+
+-- VENDOR "Altera"
+-- PROGRAM "Quartus II 64-Bit"
+-- VERSION "Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition"
+
+-- DATE "11/27/2026 16:02:31"
+
+-- 
+-- Device: Altera EP3C25F324C6 Package FBGA324
+-- 
+
+-- 
+-- This VHDL file should be used for ModelSim-Altera (VHDL) only
+-- 
+
+LIBRARY ALTERA;
+LIBRARY CYCLONEIII;
+LIBRARY IEEE;
+USE ALTERA.ALTERA_PRIMITIVES_COMPONENTS.ALL;
+USE CYCLONEIII.CYCLONEIII_COMPONENTS.ALL;
+USE IEEE.STD_LOGIC_1164.ALL;
+
+ENTITY 	simon_top_v1 IS
+    PORT (
+	clk : IN std_logic;
+	rst : IN std_logic;
+	start : IN std_logic;
+	key_we : IN std_logic;
+	key_addr : IN std_logic_vector(1 DOWNTO 0);
+	key_in : IN std_logic_vector(31 DOWNTO 0);
+	plaintext : IN std_logic_vector(63 DOWNTO 0);
+	ciphertext : OUT std_logic_vector(63 DOWNTO 0);
+	done : OUT std_logic
+	);
+END simon_top_v1;
+
+-- Design Ports Information
+-- ciphertext[0]	=>  Location: PIN_C2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[1]	=>  Location: PIN_K1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[2]	=>  Location: PIN_R8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[3]	=>  Location: PIN_A5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[4]	=>  Location: PIN_L3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[5]	=>  Location: PIN_D2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[6]	=>  Location: PIN_U8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[7]	=>  Location: PIN_L6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[8]	=>  Location: PIN_H1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[9]	=>  Location: PIN_L18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[10]	=>  Location: PIN_A1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[11]	=>  Location: PIN_F3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[12]	=>  Location: PIN_N15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[13]	=>  Location: PIN_A13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[14]	=>  Location: PIN_D7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[15]	=>  Location: PIN_U13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[16]	=>  Location: PIN_B5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[17]	=>  Location: PIN_P17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[18]	=>  Location: PIN_R13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[19]	=>  Location: PIN_T14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[20]	=>  Location: PIN_A6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[21]	=>  Location: PIN_E7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[22]	=>  Location: PIN_V15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[23]	=>  Location: PIN_B14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[24]	=>  Location: PIN_B4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[25]	=>  Location: PIN_P18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[26]	=>  Location: PIN_A3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[27]	=>  Location: PIN_G2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[28]	=>  Location: PIN_T8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[29]	=>  Location: PIN_B7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[30]	=>  Location: PIN_M1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[31]	=>  Location: PIN_A8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[32]	=>  Location: PIN_G1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[33]	=>  Location: PIN_H17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[34]	=>  Location: PIN_E10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[35]	=>  Location: PIN_V7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[36]	=>  Location: PIN_L17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[37]	=>  Location: PIN_C9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[38]	=>  Location: PIN_U7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[39]	=>  Location: PIN_M17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[40]	=>  Location: PIN_U11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[41]	=>  Location: PIN_U15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[42]	=>  Location: PIN_L13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[43]	=>  Location: PIN_G17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[44]	=>  Location: PIN_V13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[45]	=>  Location: PIN_A15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[46]	=>  Location: PIN_U14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[47]	=>  Location: PIN_U17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[48]	=>  Location: PIN_L16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[49]	=>  Location: PIN_F13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[50]	=>  Location: PIN_M18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[51]	=>  Location: PIN_B12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[52]	=>  Location: PIN_A11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[53]	=>  Location: PIN_B13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[54]	=>  Location: PIN_D17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[55]	=>  Location: PIN_V16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[56]	=>  Location: PIN_F8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[57]	=>  Location: PIN_V12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[58]	=>  Location: PIN_V11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[59]	=>  Location: PIN_H6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[60]	=>  Location: PIN_U6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[61]	=>  Location: PIN_E1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[62]	=>  Location: PIN_F9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- ciphertext[63]	=>  Location: PIN_H2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- done	=>  Location: PIN_J13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[0]	=>  Location: PIN_U10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- clk	=>  Location: PIN_F2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- rst	=>  Location: PIN_F1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[1]	=>  Location: PIN_V10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[2]	=>  Location: PIN_P8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[3]	=>  Location: PIN_L2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[4]	=>  Location: PIN_U4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[5]	=>  Location: PIN_A7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[6]	=>  Location: PIN_B8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[7]	=>  Location: PIN_L4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[8]	=>  Location: PIN_N10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[9]	=>  Location: PIN_L5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[10]	=>  Location: PIN_H18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[11]	=>  Location: PIN_C10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[12]	=>  Location: PIN_E9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[13]	=>  Location: PIN_F6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[14]	=>  Location: PIN_E11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[15]	=>  Location: PIN_K17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[16]	=>  Location: PIN_U16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[17]	=>  Location: PIN_V17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[18]	=>  Location: PIN_R11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[19]	=>  Location: PIN_M14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[20]	=>  Location: PIN_C3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[21]	=>  Location: PIN_B15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[22]	=>  Location: PIN_A17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[23]	=>  Location: PIN_E6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[24]	=>  Location: PIN_T11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[25]	=>  Location: PIN_M2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[26]	=>  Location: PIN_C7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[27]	=>  Location: PIN_R18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[28]	=>  Location: PIN_A4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[29]	=>  Location: PIN_F7,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[30]	=>  Location: PIN_D5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[31]	=>  Location: PIN_C5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[32]	=>  Location: PIN_A2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[33]	=>  Location: PIN_B6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[34]	=>  Location: PIN_T17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[35]	=>  Location: PIN_D10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[36]	=>  Location: PIN_K2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[37]	=>  Location: PIN_V6,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[38]	=>  Location: PIN_L1,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[39]	=>  Location: PIN_P9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[40]	=>  Location: PIN_P2,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[41]	=>  Location: PIN_B3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[42]	=>  Location: PIN_V5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[43]	=>  Location: PIN_K18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[44]	=>  Location: PIN_D9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[45]	=>  Location: PIN_P11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[46]	=>  Location: PIN_P12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[47]	=>  Location: PIN_V8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[48]	=>  Location: PIN_R16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[49]	=>  Location: PIN_E14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[50]	=>  Location: PIN_N12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[51]	=>  Location: PIN_A18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[52]	=>  Location: PIN_N16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[53]	=>  Location: PIN_P10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[54]	=>  Location: PIN_L15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[55]	=>  Location: PIN_T18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[56]	=>  Location: PIN_D18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[57]	=>  Location: PIN_E8,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[58]	=>  Location: PIN_B11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[59]	=>  Location: PIN_U12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[60]	=>  Location: PIN_U9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[61]	=>  Location: PIN_V9,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[62]	=>  Location: PIN_K5,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- plaintext[63]	=>  Location: PIN_V4,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- start	=>  Location: PIN_D3,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[0]	=>  Location: PIN_F10,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_addr[1]	=>  Location: PIN_C16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_we	=>  Location: PIN_R17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_addr[0]	=>  Location: PIN_V14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[1]	=>  Location: PIN_B18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[2]	=>  Location: PIN_H16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[3]	=>  Location: PIN_B17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[4]	=>  Location: PIN_B16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[5]	=>  Location: PIN_D12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[6]	=>  Location: PIN_C18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[7]	=>  Location: PIN_N11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[8]	=>  Location: PIN_H15,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[9]	=>  Location: PIN_D14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[10]	=>  Location: PIN_A16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[11]	=>  Location: PIN_E17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[12]	=>  Location: PIN_D16,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[13]	=>  Location: PIN_H13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[14]	=>  Location: PIN_E12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[15]	=>  Location: PIN_N18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[16]	=>  Location: PIN_N17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[17]	=>  Location: PIN_E13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[18]	=>  Location: PIN_F18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[19]	=>  Location: PIN_F17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[20]	=>  Location: PIN_H14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[21]	=>  Location: PIN_F12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[22]	=>  Location: PIN_L14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[23]	=>  Location: PIN_C17,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[24]	=>  Location: PIN_T13,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[25]	=>  Location: PIN_G14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[26]	=>  Location: PIN_C12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[27]	=>  Location: PIN_A14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[28]	=>  Location: PIN_G18,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[29]	=>  Location: PIN_A12,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[30]	=>  Location: PIN_C14,	 I/O Standard: 2.5 V,	 Current Strength: Default
+-- key_in[31]	=>  Location: PIN_F11,	 I/O Standard: 2.5 V,	 Current Strength: Default
+
+
+ARCHITECTURE structure OF simon_top_v1 IS
+SIGNAL gnd : std_logic := '0';
+SIGNAL vcc : std_logic := '1';
+SIGNAL unknown : std_logic := 'X';
+SIGNAL devoe : std_logic := '1';
+SIGNAL devclrn : std_logic := '1';
+SIGNAL devpor : std_logic := '1';
+SIGNAL ww_devoe : std_logic;
+SIGNAL ww_devclrn : std_logic;
+SIGNAL ww_devpor : std_logic;
+SIGNAL ww_clk : std_logic;
+SIGNAL ww_rst : std_logic;
+SIGNAL ww_start : std_logic;
+SIGNAL ww_key_we : std_logic;
+SIGNAL ww_key_addr : std_logic_vector(1 DOWNTO 0);
+SIGNAL ww_key_in : std_logic_vector(31 DOWNTO 0);
+SIGNAL ww_plaintext : std_logic_vector(63 DOWNTO 0);
+SIGNAL ww_ciphertext : std_logic_vector(63 DOWNTO 0);
+SIGNAL ww_done : std_logic;
+SIGNAL \clk~inputclkctrl_INCLK_bus\ : std_logic_vector(3 DOWNTO 0);
+SIGNAL \rst~inputclkctrl_INCLK_bus\ : std_logic_vector(3 DOWNTO 0);
+SIGNAL \u_ctrl|round_reg[4]~14_combout\ : std_logic;
+SIGNAL \u_round|x_out[3]~3_combout\ : std_logic;
+SIGNAL \reg_k0~5_combout\ : std_logic;
+SIGNAL \reg_k0~21_combout\ : std_logic;
+SIGNAL \reg_k1[0]~1_combout\ : std_logic;
+SIGNAL \reg_k2~7_combout\ : std_logic;
+SIGNAL \reg_k2~8_combout\ : std_logic;
+SIGNAL \reg_k2~10_combout\ : std_logic;
+SIGNAL \reg_k2~17_combout\ : std_logic;
+SIGNAL \reg_k2~23_combout\ : std_logic;
+SIGNAL \reg_k2~24_combout\ : std_logic;
+SIGNAL \reg_k2~31_combout\ : std_logic;
+SIGNAL \reg_k2~32_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~114_combout\ : std_logic;
+SIGNAL \u_key|k3_out~123_combout\ : std_logic;
+SIGNAL \plaintext[2]~input_o\ : std_logic;
+SIGNAL \plaintext[6]~input_o\ : std_logic;
+SIGNAL \plaintext[14]~input_o\ : std_logic;
+SIGNAL \plaintext[19]~input_o\ : std_logic;
+SIGNAL \plaintext[20]~input_o\ : std_logic;
+SIGNAL \plaintext[28]~input_o\ : std_logic;
+SIGNAL \plaintext[29]~input_o\ : std_logic;
+SIGNAL \start~input_o\ : std_logic;
+SIGNAL \key_we~input_o\ : std_logic;
+SIGNAL \ciphertext[0]~output_o\ : std_logic;
+SIGNAL \ciphertext[1]~output_o\ : std_logic;
+SIGNAL \ciphertext[2]~output_o\ : std_logic;
+SIGNAL \ciphertext[3]~output_o\ : std_logic;
+SIGNAL \ciphertext[4]~output_o\ : std_logic;
+SIGNAL \ciphertext[5]~output_o\ : std_logic;
+SIGNAL \ciphertext[6]~output_o\ : std_logic;
+SIGNAL \ciphertext[7]~output_o\ : std_logic;
+SIGNAL \ciphertext[8]~output_o\ : std_logic;
+SIGNAL \ciphertext[9]~output_o\ : std_logic;
+SIGNAL \ciphertext[10]~output_o\ : std_logic;
+SIGNAL \ciphertext[11]~output_o\ : std_logic;
+SIGNAL \ciphertext[12]~output_o\ : std_logic;
+SIGNAL \ciphertext[13]~output_o\ : std_logic;
+SIGNAL \ciphertext[14]~output_o\ : std_logic;
+SIGNAL \ciphertext[15]~output_o\ : std_logic;
+SIGNAL \ciphertext[16]~output_o\ : std_logic;
+SIGNAL \ciphertext[17]~output_o\ : std_logic;
+SIGNAL \ciphertext[18]~output_o\ : std_logic;
+SIGNAL \ciphertext[19]~output_o\ : std_logic;
+SIGNAL \ciphertext[20]~output_o\ : std_logic;
+SIGNAL \ciphertext[21]~output_o\ : std_logic;
+SIGNAL \ciphertext[22]~output_o\ : std_logic;
+SIGNAL \ciphertext[23]~output_o\ : std_logic;
+SIGNAL \ciphertext[24]~output_o\ : std_logic;
+SIGNAL \ciphertext[25]~output_o\ : std_logic;
+SIGNAL \ciphertext[26]~output_o\ : std_logic;
+SIGNAL \ciphertext[27]~output_o\ : std_logic;
+SIGNAL \ciphertext[28]~output_o\ : std_logic;
+SIGNAL \ciphertext[29]~output_o\ : std_logic;
+SIGNAL \ciphertext[30]~output_o\ : std_logic;
+SIGNAL \ciphertext[31]~output_o\ : std_logic;
+SIGNAL \ciphertext[32]~output_o\ : std_logic;
+SIGNAL \ciphertext[33]~output_o\ : std_logic;
+SIGNAL \ciphertext[34]~output_o\ : std_logic;
+SIGNAL \ciphertext[35]~output_o\ : std_logic;
+SIGNAL \ciphertext[36]~output_o\ : std_logic;
+SIGNAL \ciphertext[37]~output_o\ : std_logic;
+SIGNAL \ciphertext[38]~output_o\ : std_logic;
+SIGNAL \ciphertext[39]~output_o\ : std_logic;
+SIGNAL \ciphertext[40]~output_o\ : std_logic;
+SIGNAL \ciphertext[41]~output_o\ : std_logic;
+SIGNAL \ciphertext[42]~output_o\ : std_logic;
+SIGNAL \ciphertext[43]~output_o\ : std_logic;
+SIGNAL \ciphertext[44]~output_o\ : std_logic;
+SIGNAL \ciphertext[45]~output_o\ : std_logic;
+SIGNAL \ciphertext[46]~output_o\ : std_logic;
+SIGNAL \ciphertext[47]~output_o\ : std_logic;
+SIGNAL \ciphertext[48]~output_o\ : std_logic;
+SIGNAL \ciphertext[49]~output_o\ : std_logic;
+SIGNAL \ciphertext[50]~output_o\ : std_logic;
+SIGNAL \ciphertext[51]~output_o\ : std_logic;
+SIGNAL \ciphertext[52]~output_o\ : std_logic;
+SIGNAL \ciphertext[53]~output_o\ : std_logic;
+SIGNAL \ciphertext[54]~output_o\ : std_logic;
+SIGNAL \ciphertext[55]~output_o\ : std_logic;
+SIGNAL \ciphertext[56]~output_o\ : std_logic;
+SIGNAL \ciphertext[57]~output_o\ : std_logic;
+SIGNAL \ciphertext[58]~output_o\ : std_logic;
+SIGNAL \ciphertext[59]~output_o\ : std_logic;
+SIGNAL \ciphertext[60]~output_o\ : std_logic;
+SIGNAL \ciphertext[61]~output_o\ : std_logic;
+SIGNAL \ciphertext[62]~output_o\ : std_logic;
+SIGNAL \ciphertext[63]~output_o\ : std_logic;
+SIGNAL \done~output_o\ : std_logic;
+SIGNAL \clk~input_o\ : std_logic;
+SIGNAL \clk~inputclkctrl_outclk\ : std_logic;
+SIGNAL \u_ctrl|round_reg[0]~6_combout\ : std_logic;
+SIGNAL \rst~input_o\ : std_logic;
+SIGNAL \rst~inputclkctrl_outclk\ : std_logic;
+SIGNAL \u_ctrl|round_reg[0]~7\ : std_logic;
+SIGNAL \u_ctrl|round_reg[1]~8_combout\ : std_logic;
+SIGNAL \u_ctrl|round_reg[1]~9\ : std_logic;
+SIGNAL \u_ctrl|round_reg[2]~11\ : std_logic;
+SIGNAL \u_ctrl|round_reg[3]~12_combout\ : std_logic;
+SIGNAL \u_ctrl|Selector1~0_combout\ : std_logic;
+SIGNAL \u_ctrl|round_reg[3]~13\ : std_logic;
+SIGNAL \u_ctrl|round_reg[4]~15\ : std_logic;
+SIGNAL \u_ctrl|round_reg[5]~16_combout\ : std_logic;
+SIGNAL \u_ctrl|Selector1~1_combout\ : std_logic;
+SIGNAL \u_ctrl|Selector1~2_combout\ : std_logic;
+SIGNAL \u_ctrl|Selector1~3_combout\ : std_logic;
+SIGNAL \u_ctrl|state.CALCULO~q\ : std_logic;
+SIGNAL \u_ctrl|Selector2~0_combout\ : std_logic;
+SIGNAL \u_ctrl|state.PRONTO~q\ : std_logic;
+SIGNAL \u_ctrl|state.INICIO~4_combout\ : std_logic;
+SIGNAL \u_ctrl|state.INICIO~q\ : std_logic;
+SIGNAL \reg_y~29_combout\ : std_logic;
+SIGNAL \plaintext[9]~input_o\ : std_logic;
+SIGNAL \reg_y~9_combout\ : std_logic;
+SIGNAL \plaintext[1]~input_o\ : std_logic;
+SIGNAL \reg_y~1_combout\ : std_logic;
+SIGNAL \key_in[1]~input_o\ : std_logic;
+SIGNAL \key_in[4]~input_o\ : std_logic;
+SIGNAL \reg_k2~5_combout\ : std_logic;
+SIGNAL \key_addr[0]~input_o\ : std_logic;
+SIGNAL \reg_k0[0]~1_combout\ : std_logic;
+SIGNAL \reg_k2[0]~1_combout\ : std_logic;
+SIGNAL \reg_k1~6_combout\ : std_logic;
+SIGNAL \key_addr[1]~input_o\ : std_logic;
+SIGNAL \reg_k1[0]~2_combout\ : std_logic;
+SIGNAL \reg_k0~6_combout\ : std_logic;
+SIGNAL \reg_k0[0]~2_combout\ : std_logic;
+SIGNAL \key_in[8]~input_o\ : std_logic;
+SIGNAL \reg_k2~9_combout\ : std_logic;
+SIGNAL \reg_k1~10_combout\ : std_logic;
+SIGNAL \reg_k0~10_combout\ : std_logic;
+SIGNAL \key_in[9]~input_o\ : std_logic;
+SIGNAL \reg_k1~11_combout\ : std_logic;
+SIGNAL \key_in[12]~input_o\ : std_logic;
+SIGNAL \reg_k0~14_combout\ : std_logic;
+SIGNAL \reg_k2~19_combout\ : std_logic;
+SIGNAL \reg_k1~20_combout\ : std_logic;
+SIGNAL \reg_k1[18]~feeder_combout\ : std_logic;
+SIGNAL \reg_k0~20_combout\ : std_logic;
+SIGNAL \key_in[25]~input_o\ : std_logic;
+SIGNAL \reg_k2~26_combout\ : std_logic;
+SIGNAL \reg_k1~27_combout\ : std_logic;
+SIGNAL \reg_k0~27_combout\ : std_logic;
+SIGNAL \key_in[26]~input_o\ : std_logic;
+SIGNAL \reg_k0~28_combout\ : std_logic;
+SIGNAL \reg_k2~30_combout\ : std_logic;
+SIGNAL \reg_k2[29]~feeder_combout\ : std_logic;
+SIGNAL \key_in[29]~input_o\ : std_logic;
+SIGNAL \reg_k1~31_combout\ : std_logic;
+SIGNAL \reg_k0~31_combout\ : std_logic;
+SIGNAL \key_in[30]~input_o\ : std_logic;
+SIGNAL \reg_k1~32_combout\ : std_logic;
+SIGNAL \u_key|k3_out~117_combout\ : std_logic;
+SIGNAL \reg_k3[29]~feeder_combout\ : std_logic;
+SIGNAL \reg_k3[0]~0_combout\ : std_logic;
+SIGNAL \u_key|k3_out~143_combout\ : std_logic;
+SIGNAL \reg_k3[26]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~27_combout\ : std_logic;
+SIGNAL \reg_k1~28_combout\ : std_logic;
+SIGNAL \u_key|k3_out~142_combout\ : std_logic;
+SIGNAL \reg_k3[25]~feeder_combout\ : std_logic;
+SIGNAL \key_in[23]~input_o\ : std_logic;
+SIGNAL \reg_k1~25_combout\ : std_logic;
+SIGNAL \key_in[22]~input_o\ : std_logic;
+SIGNAL \reg_k1~24_combout\ : std_logic;
+SIGNAL \reg_k0~24_combout\ : std_logic;
+SIGNAL \u_key|k3_out~139_combout\ : std_logic;
+SIGNAL \reg_k3[22]~feeder_combout\ : std_logic;
+SIGNAL \key_in[19]~input_o\ : std_logic;
+SIGNAL \reg_k0~22_combout\ : std_logic;
+SIGNAL \reg_k0~32_combout\ : std_logic;
+SIGNAL \key_in[2]~input_o\ : std_logic;
+SIGNAL \reg_k2~3_combout\ : std_logic;
+SIGNAL \reg_k1~4_combout\ : std_logic;
+SIGNAL \key_in[13]~input_o\ : std_logic;
+SIGNAL \reg_k2~14_combout\ : std_logic;
+SIGNAL \reg_k1~15_combout\ : std_logic;
+SIGNAL \reg_k0~15_combout\ : std_logic;
+SIGNAL \reg_k2~18_combout\ : std_logic;
+SIGNAL \key_in[17]~input_o\ : std_logic;
+SIGNAL \reg_k1~19_combout\ : std_logic;
+SIGNAL \reg_k0~19_combout\ : std_logic;
+SIGNAL \u_key|k3_out~134_combout\ : std_logic;
+SIGNAL \reg_k3[17]~feeder_combout\ : std_logic;
+SIGNAL \key_in[14]~input_o\ : std_logic;
+SIGNAL \reg_k0~16_combout\ : std_logic;
+SIGNAL \u_key|k3_out~131_combout\ : std_logic;
+SIGNAL \reg_k3[14]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~15_combout\ : std_logic;
+SIGNAL \reg_k1~16_combout\ : std_logic;
+SIGNAL \u_key|k3_out~130_combout\ : std_logic;
+SIGNAL \reg_k3[13]~feeder_combout\ : std_logic;
+SIGNAL \u_key|k3_out~126_combout\ : std_logic;
+SIGNAL \reg_k3[9]~feeder_combout\ : std_logic;
+SIGNAL \key_in[6]~input_o\ : std_logic;
+SIGNAL \reg_k1~8_combout\ : std_logic;
+SIGNAL \key_in[5]~input_o\ : std_logic;
+SIGNAL \reg_k2~6_combout\ : std_logic;
+SIGNAL \reg_k1~7_combout\ : std_logic;
+SIGNAL \reg_k0~7_combout\ : std_logic;
+SIGNAL \u_key|k3_out~122_combout\ : std_logic;
+SIGNAL \reg_k3[5]~feeder_combout\ : std_logic;
+SIGNAL \key_in[3]~input_o\ : std_logic;
+SIGNAL \reg_k3[6]~feeder_combout\ : std_logic;
+SIGNAL \key_in[10]~input_o\ : std_logic;
+SIGNAL \reg_k2~11_combout\ : std_logic;
+SIGNAL \reg_k1~12_combout\ : std_logic;
+SIGNAL \reg_k0~13_combout\ : std_logic;
+SIGNAL \reg_k2~13_combout\ : std_logic;
+SIGNAL \reg_k1~14_combout\ : std_logic;
+SIGNAL \u_key|k3_out~128_combout\ : std_logic;
+SIGNAL \reg_k3[11]~feeder_combout\ : std_logic;
+SIGNAL \key_in[11]~input_o\ : std_logic;
+SIGNAL \reg_k2~12_combout\ : std_logic;
+SIGNAL \reg_k1~13_combout\ : std_logic;
+SIGNAL \reg_k0~12_combout\ : std_logic;
+SIGNAL \u_key|k3_out~127_combout\ : std_logic;
+SIGNAL \reg_k3[10]~feeder_combout\ : std_logic;
+SIGNAL \key_in[7]~input_o\ : std_logic;
+SIGNAL \reg_k1~9_combout\ : std_logic;
+SIGNAL \reg_k0~9_combout\ : std_logic;
+SIGNAL \u_key|k3_out~124_combout\ : std_logic;
+SIGNAL \reg_k3[7]~feeder_combout\ : std_logic;
+SIGNAL \u_key|k3_out~120_combout\ : std_logic;
+SIGNAL \reg_k3[3]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~4_combout\ : std_logic;
+SIGNAL \reg_k1~5_combout\ : std_logic;
+SIGNAL \u_key|k3_out~119_combout\ : std_logic;
+SIGNAL \reg_k3[2]~feeder_combout\ : std_logic;
+SIGNAL \key_in[31]~input_o\ : std_logic;
+SIGNAL \reg_k1~33_combout\ : std_logic;
+SIGNAL \u_key|k3_out~145_combout\ : std_logic;
+SIGNAL \reg_k3[30]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~28_combout\ : std_logic;
+SIGNAL \reg_k1~29_combout\ : std_logic;
+SIGNAL \reg_k0~29_combout\ : std_logic;
+SIGNAL \key_in[0]~input_o\ : std_logic;
+SIGNAL \u_ctrl|round_reg[2]~10_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~110_combout\ : std_logic;
+SIGNAL \reg_k0~0_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~108_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~109_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~111_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~112_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~113_combout\ : std_logic;
+SIGNAL \u_key|k3_out[0]~115_combout\ : std_logic;
+SIGNAL \reg_k3[0]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~0_combout\ : std_logic;
+SIGNAL \reg_k1~0_combout\ : std_logic;
+SIGNAL \reg_k0~33_combout\ : std_logic;
+SIGNAL \u_key|k3_out~118_combout\ : std_logic;
+SIGNAL \reg_k3[31]~feeder_combout\ : std_logic;
+SIGNAL \key_in[28]~input_o\ : std_logic;
+SIGNAL \reg_k0~30_combout\ : std_logic;
+SIGNAL \u_key|k3_out~116_combout\ : std_logic;
+SIGNAL \reg_k3[28]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~29_combout\ : std_logic;
+SIGNAL \reg_k1~30_combout\ : std_logic;
+SIGNAL \u_key|k3_out~144_combout\ : std_logic;
+SIGNAL \reg_k3[27]~feeder_combout\ : std_logic;
+SIGNAL \key_in[27]~input_o\ : std_logic;
+SIGNAL \reg_k2~25_combout\ : std_logic;
+SIGNAL \key_in[24]~input_o\ : std_logic;
+SIGNAL \reg_k1~26_combout\ : std_logic;
+SIGNAL \u_key|k3_out~141_combout\ : std_logic;
+SIGNAL \reg_k3[24]~feeder_combout\ : std_logic;
+SIGNAL \key_in[21]~input_o\ : std_logic;
+SIGNAL \reg_k0~23_combout\ : std_logic;
+SIGNAL \u_key|k3_out~138_combout\ : std_logic;
+SIGNAL \reg_k3[21]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~22_combout\ : std_logic;
+SIGNAL \reg_k1~23_combout\ : std_logic;
+SIGNAL \u_key|k3_out~137_combout\ : std_logic;
+SIGNAL \reg_k3[20]~feeder_combout\ : std_logic;
+SIGNAL \key_in[20]~input_o\ : std_logic;
+SIGNAL \reg_k2~21_combout\ : std_logic;
+SIGNAL \reg_k1~22_combout\ : std_logic;
+SIGNAL \reg_k0~25_combout\ : std_logic;
+SIGNAL \u_key|k3_out~140_combout\ : std_logic;
+SIGNAL \reg_k3[23]~feeder_combout\ : std_logic;
+SIGNAL \u_key|k3_out~136_combout\ : std_logic;
+SIGNAL \reg_k3[19]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~20_combout\ : std_logic;
+SIGNAL \reg_k1~21_combout\ : std_logic;
+SIGNAL \u_key|k3_out~135_combout\ : std_logic;
+SIGNAL \reg_k3[18]~feeder_combout\ : std_logic;
+SIGNAL \key_in[18]~input_o\ : std_logic;
+SIGNAL \key_in[15]~input_o\ : std_logic;
+SIGNAL \reg_k2~16_combout\ : std_logic;
+SIGNAL \reg_k1~17_combout\ : std_logic;
+SIGNAL \key_in[16]~input_o\ : std_logic;
+SIGNAL \reg_k1~18_combout\ : std_logic;
+SIGNAL \u_key|k3_out~132_combout\ : std_logic;
+SIGNAL \reg_k3[15]~feeder_combout\ : std_logic;
+SIGNAL \reg_k0~18_combout\ : std_logic;
+SIGNAL \u_key|k3_out~133_combout\ : std_logic;
+SIGNAL \reg_k3[16]~feeder_combout\ : std_logic;
+SIGNAL \u_key|k3_out~129_combout\ : std_logic;
+SIGNAL \reg_k3[12]~feeder_combout\ : std_logic;
+SIGNAL \u_key|k3_out~125_combout\ : std_logic;
+SIGNAL \reg_k3[8]~feeder_combout\ : std_logic;
+SIGNAL \u_key|k3_out~121_combout\ : std_logic;
+SIGNAL \reg_k3[4]~feeder_combout\ : std_logic;
+SIGNAL \reg_k3[1]~feeder_combout\ : std_logic;
+SIGNAL \reg_k2~2_combout\ : std_logic;
+SIGNAL \reg_k1~3_combout\ : std_logic;
+SIGNAL \reg_k0~3_combout\ : std_logic;
+SIGNAL \u_round|x_out[1]~1_combout\ : std_logic;
+SIGNAL \plaintext[33]~input_o\ : std_logic;
+SIGNAL \reg_k0~11_combout\ : std_logic;
+SIGNAL \u_round|x_out[9]~9_combout\ : std_logic;
+SIGNAL \plaintext[41]~input_o\ : std_logic;
+SIGNAL \plaintext[11]~input_o\ : std_logic;
+SIGNAL \reg_y~11_combout\ : std_logic;
+SIGNAL \plaintext[35]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[11]~11_combout\ : std_logic;
+SIGNAL \plaintext[43]~input_o\ : std_logic;
+SIGNAL \plaintext[12]~input_o\ : std_logic;
+SIGNAL \reg_y~12_combout\ : std_logic;
+SIGNAL \u_round|x_out[12]~12_combout\ : std_logic;
+SIGNAL \plaintext[44]~input_o\ : std_logic;
+SIGNAL \plaintext[13]~input_o\ : std_logic;
+SIGNAL \reg_y~13_combout\ : std_logic;
+SIGNAL \u_round|x_out[13]~13_combout\ : std_logic;
+SIGNAL \plaintext[45]~input_o\ : std_logic;
+SIGNAL \plaintext[15]~input_o\ : std_logic;
+SIGNAL \reg_y~15_combout\ : std_logic;
+SIGNAL \reg_k0~17_combout\ : std_logic;
+SIGNAL \plaintext[5]~input_o\ : std_logic;
+SIGNAL \reg_y~5_combout\ : std_logic;
+SIGNAL \u_round|x_out[5]~5_combout\ : std_logic;
+SIGNAL \plaintext[37]~input_o\ : std_logic;
+SIGNAL \plaintext[7]~input_o\ : std_logic;
+SIGNAL \reg_y~7_combout\ : std_logic;
+SIGNAL \plaintext[23]~input_o\ : std_logic;
+SIGNAL \reg_y~23_combout\ : std_logic;
+SIGNAL \u_round|x_out[23]~23_combout\ : std_logic;
+SIGNAL \plaintext[55]~input_o\ : std_logic;
+SIGNAL \reg_k0~26_combout\ : std_logic;
+SIGNAL \reg_k0[24]~feeder_combout\ : std_logic;
+SIGNAL \plaintext[24]~input_o\ : std_logic;
+SIGNAL \reg_y~24_combout\ : std_logic;
+SIGNAL \u_round|x_out[24]~24_combout\ : std_logic;
+SIGNAL \plaintext[56]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[25]~25_combout\ : std_logic;
+SIGNAL \plaintext[57]~input_o\ : std_logic;
+SIGNAL \plaintext[27]~input_o\ : std_logic;
+SIGNAL \reg_y~27_combout\ : std_logic;
+SIGNAL \u_round|x_out[27]~27_combout\ : std_logic;
+SIGNAL \plaintext[59]~input_o\ : std_logic;
+SIGNAL \plaintext[16]~input_o\ : std_logic;
+SIGNAL \reg_y~16_combout\ : std_logic;
+SIGNAL \plaintext[8]~input_o\ : std_logic;
+SIGNAL \reg_y~8_combout\ : std_logic;
+SIGNAL \u_round|x_out[8]~8_combout\ : std_logic;
+SIGNAL \plaintext[40]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[16]~16_combout\ : std_logic;
+SIGNAL \plaintext[48]~input_o\ : std_logic;
+SIGNAL \plaintext[18]~input_o\ : std_logic;
+SIGNAL \reg_y~18_combout\ : std_logic;
+SIGNAL \u_round|x_out[26]~26_combout\ : std_logic;
+SIGNAL \plaintext[58]~input_o\ : std_logic;
+SIGNAL \reg_y~2_combout\ : std_logic;
+SIGNAL \reg_k0~4_combout\ : std_logic;
+SIGNAL \u_round|x_out[2]~2_combout\ : std_logic;
+SIGNAL \plaintext[34]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[10]~10_combout\ : std_logic;
+SIGNAL \plaintext[42]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[18]~18_combout\ : std_logic;
+SIGNAL \plaintext[50]~input_o\ : std_logic;
+SIGNAL \reg_y~20_combout\ : std_logic;
+SIGNAL \u_round|x_out[20]~20_combout\ : std_logic;
+SIGNAL \plaintext[52]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[28]~28_combout\ : std_logic;
+SIGNAL \plaintext[60]~input_o\ : std_logic;
+SIGNAL \plaintext[30]~input_o\ : std_logic;
+SIGNAL \reg_y~30_combout\ : std_logic;
+SIGNAL \u_round|x_out[30]~30_combout\ : std_logic;
+SIGNAL \plaintext[62]~input_o\ : std_logic;
+SIGNAL \reg_k0~8_combout\ : std_logic;
+SIGNAL \u_round|x_out[6]~6_combout\ : std_logic;
+SIGNAL \plaintext[38]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[7]~7_combout\ : std_logic;
+SIGNAL \plaintext[39]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[15]~15_combout\ : std_logic;
+SIGNAL \plaintext[47]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[17]~17_combout\ : std_logic;
+SIGNAL \plaintext[49]~input_o\ : std_logic;
+SIGNAL \reg_y~19_combout\ : std_logic;
+SIGNAL \u_round|x_out[19]~19_combout\ : std_logic;
+SIGNAL \plaintext[51]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[21]~21_combout\ : std_logic;
+SIGNAL \plaintext[53]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[29]~29_combout\ : std_logic;
+SIGNAL \plaintext[61]~input_o\ : std_logic;
+SIGNAL \plaintext[31]~input_o\ : std_logic;
+SIGNAL \reg_y~31_combout\ : std_logic;
+SIGNAL \u_round|x_out[31]~31_combout\ : std_logic;
+SIGNAL \plaintext[63]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[0]~0_combout\ : std_logic;
+SIGNAL \plaintext[32]~input_o\ : std_logic;
+SIGNAL \plaintext[0]~input_o\ : std_logic;
+SIGNAL \reg_y~0_combout\ : std_logic;
+SIGNAL \plaintext[3]~input_o\ : std_logic;
+SIGNAL \reg_y~3_combout\ : std_logic;
+SIGNAL \plaintext[4]~input_o\ : std_logic;
+SIGNAL \reg_y~4_combout\ : std_logic;
+SIGNAL \reg_y~6_combout\ : std_logic;
+SIGNAL \plaintext[10]~input_o\ : std_logic;
+SIGNAL \reg_y~10_combout\ : std_logic;
+SIGNAL \u_round|x_out[14]~14_combout\ : std_logic;
+SIGNAL \plaintext[46]~input_o\ : std_logic;
+SIGNAL \reg_y~14_combout\ : std_logic;
+SIGNAL \plaintext[17]~input_o\ : std_logic;
+SIGNAL \reg_y~17_combout\ : std_logic;
+SIGNAL \plaintext[21]~input_o\ : std_logic;
+SIGNAL \reg_y~21_combout\ : std_logic;
+SIGNAL \plaintext[22]~input_o\ : std_logic;
+SIGNAL \u_round|x_out[22]~22_combout\ : std_logic;
+SIGNAL \plaintext[54]~input_o\ : std_logic;
+SIGNAL \reg_y~22_combout\ : std_logic;
+SIGNAL \plaintext[25]~input_o\ : std_logic;
+SIGNAL \reg_y~25_combout\ : std_logic;
+SIGNAL \plaintext[26]~input_o\ : std_logic;
+SIGNAL \reg_y~26_combout\ : std_logic;
+SIGNAL \reg_y~28_combout\ : std_logic;
+SIGNAL \u_round|x_out[4]~4_combout\ : std_logic;
+SIGNAL \plaintext[36]~input_o\ : std_logic;
+SIGNAL reg_y : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_key|k3_out\ : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_round|x_out\ : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_k0 : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_k1 : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_key|rot1\ : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_x : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_k3 : std_logic_vector(31 DOWNTO 0);
+SIGNAL reg_k2 : std_logic_vector(31 DOWNTO 0);
+SIGNAL \u_ctrl|round_reg\ : std_logic_vector(5 DOWNTO 0);
+SIGNAL \ALT_INV_rst~inputclkctrl_outclk\ : std_logic;
+SIGNAL \u_ctrl|ALT_INV_state.INICIO~q\ : std_logic;
+SIGNAL \u_ctrl|ALT_INV_state.PRONTO~q\ : std_logic;
+
+BEGIN
+
+ww_clk <= clk;
+ww_rst <= rst;
+ww_start <= start;
+ww_key_we <= key_we;
+ww_key_addr <= key_addr;
+ww_key_in <= key_in;
+ww_plaintext <= plaintext;
+ciphertext <= ww_ciphertext;
+done <= ww_done;
+ww_devoe <= devoe;
+ww_devclrn <= devclrn;
+ww_devpor <= devpor;
+
+\clk~inputclkctrl_INCLK_bus\ <= (vcc & vcc & vcc & \clk~input_o\);
+
+\rst~inputclkctrl_INCLK_bus\ <= (vcc & vcc & vcc & \rst~input_o\);
+\ALT_INV_rst~inputclkctrl_outclk\ <= NOT \rst~inputclkctrl_outclk\;
+\u_ctrl|ALT_INV_state.INICIO~q\ <= NOT \u_ctrl|state.INICIO~q\;
+\u_ctrl|ALT_INV_state.PRONTO~q\ <= NOT \u_ctrl|state.PRONTO~q\;
+
+-- Location: FF_X34_Y24_N27
+\u_ctrl|round_reg[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|round_reg[4]~14_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sclr => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|round_reg\(4));
+
+-- Location: LCCOMB_X34_Y24_N26
+\u_ctrl|round_reg[4]~14\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|round_reg[4]~14_combout\ = (\u_ctrl|round_reg\(4) & (\u_ctrl|round_reg[3]~13\ $ (GND))) # (!\u_ctrl|round_reg\(4) & (!\u_ctrl|round_reg[3]~13\ & VCC))
+-- \u_ctrl|round_reg[4]~15\ = CARRY((\u_ctrl|round_reg\(4) & !\u_ctrl|round_reg[3]~13\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010010100001010",
+	sum_lutc_input => "cin")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(4),
+	datad => VCC,
+	cin => \u_ctrl|round_reg[3]~13\,
+	combout => \u_ctrl|round_reg[4]~14_combout\,
+	cout => \u_ctrl|round_reg[4]~15\);
+
+-- Location: FF_X31_Y24_N27
+\reg_k0[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~5_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(3));
+
+-- Location: LCCOMB_X28_Y23_N22
+\u_round|x_out[3]~3\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[3]~3_combout\ = reg_k0(3) $ (reg_y(3) $ (((reg_x(2) & reg_x(27)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001010101101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(3),
+	datab => reg_x(2),
+	datac => reg_x(27),
+	datad => reg_y(3),
+	combout => \u_round|x_out[3]~3_combout\);
+
+-- Location: FF_X31_Y24_N9
+\reg_k0[19]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~21_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(19));
+
+-- Location: LCCOMB_X31_Y24_N26
+\reg_k0~5\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~5_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(3)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[3]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[3]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(3),
+	combout => \reg_k0~5_combout\);
+
+-- Location: LCCOMB_X31_Y24_N8
+\reg_k0~21\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~21_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(19)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[19]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[19]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(19),
+	combout => \reg_k0~21_combout\);
+
+-- Location: LCCOMB_X32_Y24_N24
+\reg_k1[0]~1\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1[0]~1_combout\ = (\key_we~input_o\ & \key_addr[0]~input_o\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101000000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_we~input_o\,
+	datad => \key_addr[0]~input_o\,
+	combout => \reg_k1[0]~1_combout\);
+
+-- Location: FF_X37_Y24_N23
+\reg_k2[6]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~7_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(6));
+
+-- Location: FF_X37_Y24_N25
+\reg_k2[7]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~8_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(7));
+
+-- Location: FF_X37_Y24_N31
+\reg_k2[9]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~10_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(9));
+
+-- Location: FF_X39_Y24_N29
+\reg_k2[16]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~17_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(16));
+
+-- Location: FF_X37_Y25_N31
+\reg_k2[22]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~23_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(22));
+
+-- Location: FF_X37_Y24_N11
+\reg_k2[23]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~24_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(23));
+
+-- Location: FF_X35_Y25_N3
+\reg_k2[30]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~31_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(30));
+
+-- Location: FF_X36_Y24_N17
+\reg_k2[31]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~32_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(31));
+
+-- Location: LCCOMB_X37_Y24_N22
+\reg_k2~7\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~7_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(6)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[6]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[6]~input_o\,
+	datab => reg_k3(6),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~7_combout\);
+
+-- Location: LCCOMB_X37_Y24_N24
+\reg_k2~8\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~8_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(7)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[7]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[7]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(7),
+	combout => \reg_k2~8_combout\);
+
+-- Location: LCCOMB_X37_Y24_N30
+\reg_k2~10\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~10_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(9))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[9]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(9),
+	datab => \key_in[9]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~10_combout\);
+
+-- Location: LCCOMB_X39_Y24_N28
+\reg_k2~17\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~17_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(16)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[16]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110001011100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[16]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k3(16),
+	combout => \reg_k2~17_combout\);
+
+-- Location: LCCOMB_X37_Y25_N30
+\reg_k2~23\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~23_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(22))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[22]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(22),
+	datac => \key_in[22]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~23_combout\);
+
+-- Location: LCCOMB_X37_Y24_N10
+\reg_k2~24\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~24_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(23)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[23]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110111001000100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => \key_in[23]~input_o\,
+	datad => reg_k3(23),
+	combout => \reg_k2~24_combout\);
+
+-- Location: LCCOMB_X35_Y25_N2
+\reg_k2~31\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~31_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(30))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[30]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1101110110001000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => reg_k3(30),
+	datad => \key_in[30]~input_o\,
+	combout => \reg_k2~31_combout\);
+
+-- Location: LCCOMB_X36_Y24_N16
+\reg_k2~32\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~32_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(31))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[31]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111001111000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k3(31),
+	datad => \key_in[31]~input_o\,
+	combout => \reg_k2~32_combout\);
+
+-- Location: LCCOMB_X34_Y24_N16
+\u_key|k3_out[0]~114\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~114_combout\ = (\u_ctrl|round_reg\(5) & ((\u_key|k3_out[0]~111_combout\ & ((!\u_key|k3_out[0]~112_combout\))) # (!\u_key|k3_out[0]~111_combout\ & ((\u_key|k3_out[0]~112_combout\) # (!\u_ctrl|round_reg\(0)))))) # (!\u_ctrl|round_reg\(5) & 
+-- (\u_key|k3_out[0]~111_combout\ & ((\u_key|k3_out[0]~112_combout\) # (!\u_ctrl|round_reg\(0)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101101010110010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(5),
+	datab => \u_ctrl|round_reg\(0),
+	datac => \u_key|k3_out[0]~111_combout\,
+	datad => \u_key|k3_out[0]~112_combout\,
+	combout => \u_key|k3_out[0]~114_combout\);
+
+-- Location: LCCOMB_X34_Y25_N8
+\u_key|rot1[6]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(6) = reg_k3(10) $ (reg_k1(7))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(10),
+	datad => reg_k1(7),
+	combout => \u_key|rot1\(6));
+
+-- Location: LCCOMB_X32_Y25_N10
+\u_key|rot1[26]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(26) = reg_k3(30) $ (reg_k1(27))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(30),
+	datad => reg_k1(27),
+	combout => \u_key|rot1\(26));
+
+-- Location: LCCOMB_X34_Y25_N26
+\u_key|k3_out~123\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~123_combout\ = reg_k1(6) $ (reg_k0(6) $ (\u_key|rot1\(6) $ (!reg_k3(9))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(6),
+	datab => reg_k0(6),
+	datac => \u_key|rot1\(6),
+	datad => reg_k3(9),
+	combout => \u_key|k3_out~123_combout\);
+
+-- Location: IOIBUF_X18_Y0_N15
+\plaintext[2]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(2),
+	o => \plaintext[2]~input_o\);
+
+-- Location: IOIBUF_X20_Y34_N15
+\plaintext[6]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(6),
+	o => \plaintext[6]~input_o\);
+
+-- Location: IOIBUF_X29_Y34_N22
+\plaintext[14]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(14),
+	o => \plaintext[14]~input_o\);
+
+-- Location: IOIBUF_X53_Y10_N22
+\plaintext[19]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(19),
+	o => \plaintext[19]~input_o\);
+
+-- Location: IOIBUF_X0_Y28_N1
+\plaintext[20]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(20),
+	o => \plaintext[20]~input_o\);
+
+-- Location: IOIBUF_X14_Y34_N22
+\plaintext[28]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(28),
+	o => \plaintext[28]~input_o\);
+
+-- Location: IOIBUF_X7_Y34_N15
+\plaintext[29]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(29),
+	o => \plaintext[29]~input_o\);
+
+-- Location: IOIBUF_X0_Y28_N8
+\start~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_start,
+	o => \start~input_o\);
+
+-- Location: IOIBUF_X53_Y8_N8
+\key_we~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_we,
+	o => \key_we~input_o\);
+
+-- Location: IOOBUF_X0_Y29_N2
+\ciphertext[0]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(0),
+	devoe => ww_devoe,
+	o => \ciphertext[0]~output_o\);
+
+-- Location: IOOBUF_X0_Y15_N9
+\ciphertext[1]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(1),
+	devoe => ww_devoe,
+	o => \ciphertext[1]~output_o\);
+
+-- Location: IOOBUF_X16_Y0_N16
+\ciphertext[2]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(2),
+	devoe => ww_devoe,
+	o => \ciphertext[2]~output_o\);
+
+-- Location: IOOBUF_X16_Y34_N2
+\ciphertext[3]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(3),
+	devoe => ww_devoe,
+	o => \ciphertext[3]~output_o\);
+
+-- Location: IOOBUF_X0_Y12_N9
+\ciphertext[4]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(4),
+	devoe => ww_devoe,
+	o => \ciphertext[4]~output_o\);
+
+-- Location: IOOBUF_X0_Y27_N2
+\ciphertext[5]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(5),
+	devoe => ww_devoe,
+	o => \ciphertext[5]~output_o\);
+
+-- Location: IOOBUF_X23_Y0_N2
+\ciphertext[6]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(6),
+	devoe => ww_devoe,
+	o => \ciphertext[6]~output_o\);
+
+-- Location: IOOBUF_X0_Y14_N16
+\ciphertext[7]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(7),
+	devoe => ww_devoe,
+	o => \ciphertext[7]~output_o\);
+
+-- Location: IOOBUF_X0_Y23_N23
+\ciphertext[8]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(8),
+	devoe => ww_devoe,
+	o => \ciphertext[8]~output_o\);
+
+-- Location: IOOBUF_X53_Y15_N9
+\ciphertext[9]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(9),
+	devoe => ww_devoe,
+	o => \ciphertext[9]~output_o\);
+
+-- Location: IOOBUF_X1_Y34_N2
+\ciphertext[10]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(10),
+	devoe => ww_devoe,
+	o => \ciphertext[10]~output_o\);
+
+-- Location: IOOBUF_X0_Y26_N16
+\ciphertext[11]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(11),
+	devoe => ww_devoe,
+	o => \ciphertext[11]~output_o\);
+
+-- Location: IOOBUF_X53_Y5_N23
+\ciphertext[12]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(12),
+	devoe => ww_devoe,
+	o => \ciphertext[12]~output_o\);
+
+-- Location: IOOBUF_X31_Y34_N2
+\ciphertext[13]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(13),
+	devoe => ww_devoe,
+	o => \ciphertext[13]~output_o\);
+
+-- Location: IOOBUF_X16_Y34_N23
+\ciphertext[14]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(14),
+	devoe => ww_devoe,
+	o => \ciphertext[14]~output_o\);
+
+-- Location: IOOBUF_X34_Y0_N23
+\ciphertext[15]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(15),
+	devoe => ww_devoe,
+	o => \ciphertext[15]~output_o\);
+
+-- Location: IOOBUF_X16_Y34_N9
+\ciphertext[16]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(16),
+	devoe => ww_devoe,
+	o => \ciphertext[16]~output_o\);
+
+-- Location: IOOBUF_X53_Y9_N16
+\ciphertext[17]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(17),
+	devoe => ww_devoe,
+	o => \ciphertext[17]~output_o\);
+
+-- Location: IOOBUF_X45_Y0_N16
+\ciphertext[18]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(18),
+	devoe => ww_devoe,
+	o => \ciphertext[18]~output_o\);
+
+-- Location: IOOBUF_X43_Y0_N16
+\ciphertext[19]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(19),
+	devoe => ww_devoe,
+	o => \ciphertext[19]~output_o\);
+
+-- Location: IOOBUF_X18_Y34_N9
+\ciphertext[20]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(20),
+	devoe => ww_devoe,
+	o => \ciphertext[20]~output_o\);
+
+-- Location: IOOBUF_X9_Y34_N9
+\ciphertext[21]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(21),
+	devoe => ww_devoe,
+	o => \ciphertext[21]~output_o\);
+
+-- Location: IOOBUF_X38_Y0_N23
+\ciphertext[22]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(22),
+	devoe => ww_devoe,
+	o => \ciphertext[22]~output_o\);
+
+-- Location: IOOBUF_X34_Y34_N16
+\ciphertext[23]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(23),
+	devoe => ww_devoe,
+	o => \ciphertext[23]~output_o\);
+
+-- Location: IOOBUF_X11_Y34_N2
+\ciphertext[24]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(24),
+	devoe => ww_devoe,
+	o => \ciphertext[24]~output_o\);
+
+-- Location: IOOBUF_X53_Y9_N23
+\ciphertext[25]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(25),
+	devoe => ww_devoe,
+	o => \ciphertext[25]~output_o\);
+
+-- Location: IOOBUF_X9_Y34_N23
+\ciphertext[26]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(26),
+	devoe => ww_devoe,
+	o => \ciphertext[26]~output_o\);
+
+-- Location: IOOBUF_X0_Y24_N23
+\ciphertext[27]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(27),
+	devoe => ww_devoe,
+	o => \ciphertext[27]~output_o\);
+
+-- Location: IOOBUF_X18_Y0_N23
+\ciphertext[28]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(28),
+	devoe => ww_devoe,
+	o => \ciphertext[28]~output_o\);
+
+-- Location: IOOBUF_X18_Y34_N2
+\ciphertext[29]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(29),
+	devoe => ww_devoe,
+	o => \ciphertext[29]~output_o\);
+
+-- Location: IOOBUF_X0_Y11_N9
+\ciphertext[30]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(30),
+	devoe => ww_devoe,
+	o => \ciphertext[30]~output_o\);
+
+-- Location: IOOBUF_X20_Y34_N9
+\ciphertext[31]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_y(31),
+	devoe => ww_devoe,
+	o => \ciphertext[31]~output_o\);
+
+-- Location: IOOBUF_X0_Y23_N2
+\ciphertext[32]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(0),
+	devoe => ww_devoe,
+	o => \ciphertext[32]~output_o\);
+
+-- Location: IOOBUF_X53_Y19_N2
+\ciphertext[33]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(1),
+	devoe => ww_devoe,
+	o => \ciphertext[33]~output_o\);
+
+-- Location: IOOBUF_X23_Y34_N2
+\ciphertext[34]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(2),
+	devoe => ww_devoe,
+	o => \ciphertext[34]~output_o\);
+
+-- Location: IOOBUF_X23_Y0_N9
+\ciphertext[35]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(3),
+	devoe => ww_devoe,
+	o => \ciphertext[35]~output_o\);
+
+-- Location: IOOBUF_X53_Y14_N2
+\ciphertext[36]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(4),
+	devoe => ww_devoe,
+	o => \ciphertext[36]~output_o\);
+
+-- Location: IOOBUF_X23_Y34_N9
+\ciphertext[37]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(5),
+	devoe => ww_devoe,
+	o => \ciphertext[37]~output_o\);
+
+-- Location: IOOBUF_X20_Y0_N2
+\ciphertext[38]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(6),
+	devoe => ww_devoe,
+	o => \ciphertext[38]~output_o\);
+
+-- Location: IOOBUF_X53_Y12_N2
+\ciphertext[39]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(7),
+	devoe => ww_devoe,
+	o => \ciphertext[39]~output_o\);
+
+-- Location: IOOBUF_X29_Y0_N23
+\ciphertext[40]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(8),
+	devoe => ww_devoe,
+	o => \ciphertext[40]~output_o\);
+
+-- Location: IOOBUF_X36_Y0_N2
+\ciphertext[41]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(9),
+	devoe => ww_devoe,
+	o => \ciphertext[41]~output_o\);
+
+-- Location: IOOBUF_X53_Y10_N16
+\ciphertext[42]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(10),
+	devoe => ww_devoe,
+	o => \ciphertext[42]~output_o\);
+
+-- Location: IOOBUF_X53_Y20_N16
+\ciphertext[43]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(11),
+	devoe => ww_devoe,
+	o => \ciphertext[43]~output_o\);
+
+-- Location: IOOBUF_X34_Y0_N16
+\ciphertext[44]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(12),
+	devoe => ww_devoe,
+	o => \ciphertext[44]~output_o\);
+
+-- Location: IOOBUF_X36_Y34_N23
+\ciphertext[45]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(13),
+	devoe => ww_devoe,
+	o => \ciphertext[45]~output_o\);
+
+-- Location: IOOBUF_X36_Y0_N16
+\ciphertext[46]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(14),
+	devoe => ww_devoe,
+	o => \ciphertext[46]~output_o\);
+
+-- Location: IOOBUF_X43_Y0_N9
+\ciphertext[47]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(15),
+	devoe => ww_devoe,
+	o => \ciphertext[47]~output_o\);
+
+-- Location: IOOBUF_X53_Y13_N9
+\ciphertext[48]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(16),
+	devoe => ww_devoe,
+	o => \ciphertext[48]~output_o\);
+
+-- Location: IOOBUF_X51_Y34_N2
+\ciphertext[49]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(17),
+	devoe => ww_devoe,
+	o => \ciphertext[49]~output_o\);
+
+-- Location: IOOBUF_X53_Y14_N9
+\ciphertext[50]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(18),
+	devoe => ww_devoe,
+	o => \ciphertext[50]~output_o\);
+
+-- Location: IOOBUF_X29_Y34_N2
+\ciphertext[51]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(19),
+	devoe => ww_devoe,
+	o => \ciphertext[51]~output_o\);
+
+-- Location: IOOBUF_X29_Y34_N9
+\ciphertext[52]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(20),
+	devoe => ww_devoe,
+	o => \ciphertext[52]~output_o\);
+
+-- Location: IOOBUF_X31_Y34_N9
+\ciphertext[53]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(21),
+	devoe => ww_devoe,
+	o => \ciphertext[53]~output_o\);
+
+-- Location: IOOBUF_X53_Y23_N16
+\ciphertext[54]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(22),
+	devoe => ww_devoe,
+	o => \ciphertext[54]~output_o\);
+
+-- Location: IOOBUF_X40_Y0_N16
+\ciphertext[55]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(23),
+	devoe => ww_devoe,
+	o => \ciphertext[55]~output_o\);
+
+-- Location: IOOBUF_X9_Y34_N16
+\ciphertext[56]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(24),
+	devoe => ww_devoe,
+	o => \ciphertext[56]~output_o\);
+
+-- Location: IOOBUF_X29_Y0_N2
+\ciphertext[57]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(25),
+	devoe => ww_devoe,
+	o => \ciphertext[57]~output_o\);
+
+-- Location: IOOBUF_X29_Y0_N16
+\ciphertext[58]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(26),
+	devoe => ww_devoe,
+	o => \ciphertext[58]~output_o\);
+
+-- Location: IOOBUF_X0_Y24_N16
+\ciphertext[59]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(27),
+	devoe => ww_devoe,
+	o => \ciphertext[59]~output_o\);
+
+-- Location: IOOBUF_X18_Y0_N2
+\ciphertext[60]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(28),
+	devoe => ww_devoe,
+	o => \ciphertext[60]~output_o\);
+
+-- Location: IOOBUF_X0_Y25_N9
+\ciphertext[61]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(29),
+	devoe => ww_devoe,
+	o => \ciphertext[61]~output_o\);
+
+-- Location: IOOBUF_X14_Y34_N9
+\ciphertext[62]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(30),
+	devoe => ww_devoe,
+	o => \ciphertext[62]~output_o\);
+
+-- Location: IOOBUF_X0_Y23_N16
+\ciphertext[63]~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => reg_x(31),
+	devoe => ww_devoe,
+	o => \ciphertext[63]~output_o\);
+
+-- Location: IOOBUF_X53_Y21_N23
+\done~output\ : cycloneiii_io_obuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	open_drain_output => "false")
+-- pragma translate_on
+PORT MAP (
+	i => \u_ctrl|state.PRONTO~q\,
+	devoe => ww_devoe,
+	o => \done~output_o\);
+
+-- Location: IOIBUF_X0_Y16_N1
+\clk~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_clk,
+	o => \clk~input_o\);
+
+-- Location: CLKCTRL_G4
+\clk~inputclkctrl\ : cycloneiii_clkctrl
+-- pragma translate_off
+GENERIC MAP (
+	clock_type => "global clock",
+	ena_register_mode => "none")
+-- pragma translate_on
+PORT MAP (
+	inclk => \clk~inputclkctrl_INCLK_bus\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	outclk => \clk~inputclkctrl_outclk\);
+
+-- Location: LCCOMB_X34_Y24_N18
+\u_ctrl|round_reg[0]~6\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|round_reg[0]~6_combout\ = \u_ctrl|round_reg\(0) $ (VCC)
+-- \u_ctrl|round_reg[0]~7\ = CARRY(\u_ctrl|round_reg\(0))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|round_reg\(0),
+	datad => VCC,
+	combout => \u_ctrl|round_reg[0]~6_combout\,
+	cout => \u_ctrl|round_reg[0]~7\);
+
+-- Location: IOIBUF_X0_Y16_N8
+\rst~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_rst,
+	o => \rst~input_o\);
+
+-- Location: CLKCTRL_G2
+\rst~inputclkctrl\ : cycloneiii_clkctrl
+-- pragma translate_off
+GENERIC MAP (
+	clock_type => "global clock",
+	ena_register_mode => "none")
+-- pragma translate_on
+PORT MAP (
+	inclk => \rst~inputclkctrl_INCLK_bus\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	outclk => \rst~inputclkctrl_outclk\);
+
+-- Location: FF_X34_Y24_N19
+\u_ctrl|round_reg[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|round_reg[0]~6_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sclr => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|round_reg\(0));
+
+-- Location: LCCOMB_X34_Y24_N20
+\u_ctrl|round_reg[1]~8\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|round_reg[1]~8_combout\ = (\u_ctrl|round_reg\(1) & (!\u_ctrl|round_reg[0]~7\)) # (!\u_ctrl|round_reg\(1) & ((\u_ctrl|round_reg[0]~7\) # (GND)))
+-- \u_ctrl|round_reg[1]~9\ = CARRY((!\u_ctrl|round_reg[0]~7\) # (!\u_ctrl|round_reg\(1)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011110000111111",
+	sum_lutc_input => "cin")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|round_reg\(1),
+	datad => VCC,
+	cin => \u_ctrl|round_reg[0]~7\,
+	combout => \u_ctrl|round_reg[1]~8_combout\,
+	cout => \u_ctrl|round_reg[1]~9\);
+
+-- Location: FF_X34_Y24_N21
+\u_ctrl|round_reg[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|round_reg[1]~8_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sclr => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|round_reg\(1));
+
+-- Location: LCCOMB_X34_Y24_N22
+\u_ctrl|round_reg[2]~10\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|round_reg[2]~10_combout\ = (\u_ctrl|round_reg\(2) & (\u_ctrl|round_reg[1]~9\ $ (GND))) # (!\u_ctrl|round_reg\(2) & (!\u_ctrl|round_reg[1]~9\ & VCC))
+-- \u_ctrl|round_reg[2]~11\ = CARRY((\u_ctrl|round_reg\(2) & !\u_ctrl|round_reg[1]~9\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010010100001010",
+	sum_lutc_input => "cin")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(2),
+	datad => VCC,
+	cin => \u_ctrl|round_reg[1]~9\,
+	combout => \u_ctrl|round_reg[2]~10_combout\,
+	cout => \u_ctrl|round_reg[2]~11\);
+
+-- Location: LCCOMB_X34_Y24_N24
+\u_ctrl|round_reg[3]~12\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|round_reg[3]~12_combout\ = (\u_ctrl|round_reg\(3) & (!\u_ctrl|round_reg[2]~11\)) # (!\u_ctrl|round_reg\(3) & ((\u_ctrl|round_reg[2]~11\) # (GND)))
+-- \u_ctrl|round_reg[3]~13\ = CARRY((!\u_ctrl|round_reg[2]~11\) # (!\u_ctrl|round_reg\(3)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011110000111111",
+	sum_lutc_input => "cin")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|round_reg\(3),
+	datad => VCC,
+	cin => \u_ctrl|round_reg[2]~11\,
+	combout => \u_ctrl|round_reg[3]~12_combout\,
+	cout => \u_ctrl|round_reg[3]~13\);
+
+-- Location: FF_X34_Y24_N25
+\u_ctrl|round_reg[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|round_reg[3]~12_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sclr => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|round_reg\(3));
+
+-- Location: LCCOMB_X34_Y24_N8
+\u_ctrl|Selector1~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|Selector1~0_combout\ = (!\u_ctrl|round_reg\(2) & (\u_ctrl|round_reg\(0) & (\u_ctrl|state.CALCULO~q\ & \u_ctrl|round_reg\(1))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0100000000000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(2),
+	datab => \u_ctrl|round_reg\(0),
+	datac => \u_ctrl|state.CALCULO~q\,
+	datad => \u_ctrl|round_reg\(1),
+	combout => \u_ctrl|Selector1~0_combout\);
+
+-- Location: LCCOMB_X34_Y24_N28
+\u_ctrl|round_reg[5]~16\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|round_reg[5]~16_combout\ = \u_ctrl|round_reg[4]~15\ $ (\u_ctrl|round_reg\(5))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "cin")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_ctrl|round_reg\(5),
+	cin => \u_ctrl|round_reg[4]~15\,
+	combout => \u_ctrl|round_reg[5]~16_combout\);
+
+-- Location: FF_X34_Y24_N29
+\u_ctrl|round_reg[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|round_reg[5]~16_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sclr => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|round_reg\(5));
+
+-- Location: LCCOMB_X34_Y24_N10
+\u_ctrl|Selector1~1\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|Selector1~1_combout\ = (!\u_ctrl|round_reg\(4) & (\u_ctrl|round_reg\(3) & (\u_ctrl|Selector1~0_combout\ & \u_ctrl|round_reg\(5))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0100000000000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(4),
+	datab => \u_ctrl|round_reg\(3),
+	datac => \u_ctrl|Selector1~0_combout\,
+	datad => \u_ctrl|round_reg\(5),
+	combout => \u_ctrl|Selector1~1_combout\);
+
+-- Location: LCCOMB_X34_Y24_N6
+\u_ctrl|Selector1~2\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|Selector1~2_combout\ = (\start~input_o\ & (\u_ctrl|state.INICIO~q\ $ (((!\u_ctrl|Selector1~1_combout\) # (!\u_ctrl|state.PRONTO~q\))))) # (!\start~input_o\ & (\u_ctrl|state.PRONTO~q\ & ((!\u_ctrl|Selector1~1_combout\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1000001001001110",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \start~input_o\,
+	datab => \u_ctrl|state.PRONTO~q\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \u_ctrl|Selector1~1_combout\,
+	combout => \u_ctrl|Selector1~2_combout\);
+
+-- Location: LCCOMB_X34_Y24_N14
+\u_ctrl|Selector1~3\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|Selector1~3_combout\ = (\u_ctrl|state.CALCULO~q\ & ((\u_ctrl|Selector1~2_combout\) # ((!\u_ctrl|Selector1~1_combout\ & !\u_ctrl|state.PRONTO~q\)))) # (!\u_ctrl|state.CALCULO~q\ & (!\u_ctrl|Selector1~1_combout\ & (!\u_ctrl|state.PRONTO~q\ & 
+-- \u_ctrl|Selector1~2_combout\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000100010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|Selector1~1_combout\,
+	datab => \u_ctrl|state.PRONTO~q\,
+	datac => \u_ctrl|state.CALCULO~q\,
+	datad => \u_ctrl|Selector1~2_combout\,
+	combout => \u_ctrl|Selector1~3_combout\);
+
+-- Location: FF_X34_Y24_N15
+\u_ctrl|state.CALCULO\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|Selector1~3_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|state.CALCULO~q\);
+
+-- Location: LCCOMB_X31_Y24_N16
+\u_ctrl|Selector2~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|Selector2~0_combout\ = (\u_ctrl|Selector1~1_combout\) # ((!\start~input_o\ & (!\u_ctrl|state.CALCULO~q\ & \u_ctrl|state.PRONTO~q\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \start~input_o\,
+	datab => \u_ctrl|state.CALCULO~q\,
+	datac => \u_ctrl|state.PRONTO~q\,
+	datad => \u_ctrl|Selector1~1_combout\,
+	combout => \u_ctrl|Selector2~0_combout\);
+
+-- Location: FF_X31_Y24_N17
+\u_ctrl|state.PRONTO\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|Selector2~0_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|state.PRONTO~q\);
+
+-- Location: LCCOMB_X34_Y24_N0
+\u_ctrl|state.INICIO~4\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_ctrl|state.INICIO~4_combout\ = (\start~input_o\ & ((\u_ctrl|Selector1~1_combout\ & ((\u_ctrl|state.INICIO~q\))) # (!\u_ctrl|Selector1~1_combout\ & (!\u_ctrl|state.PRONTO~q\)))) # (!\start~input_o\ & (((\u_ctrl|state.INICIO~q\) # 
+-- (\u_ctrl|Selector1~1_combout\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111010101110010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \start~input_o\,
+	datab => \u_ctrl|state.PRONTO~q\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \u_ctrl|Selector1~1_combout\,
+	combout => \u_ctrl|state.INICIO~4_combout\);
+
+-- Location: FF_X34_Y24_N1
+\u_ctrl|state.INICIO\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|state.INICIO~4_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|state.INICIO~q\);
+
+-- Location: LCCOMB_X30_Y24_N4
+\reg_y~29\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~29_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(29)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[29]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[29]~input_o\,
+	datac => reg_x(29),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~29_combout\);
+
+-- Location: FF_X30_Y24_N5
+\reg_y[29]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~29_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(29));
+
+-- Location: IOIBUF_X0_Y14_N8
+\plaintext[9]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(9),
+	o => \plaintext[9]~input_o\);
+
+-- Location: LCCOMB_X31_Y23_N4
+\reg_y~9\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~9_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(9))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[9]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(9),
+	datac => \plaintext[9]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~9_combout\);
+
+-- Location: FF_X31_Y23_N5
+\reg_y[9]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~9_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(9));
+
+-- Location: IOIBUF_X27_Y0_N1
+\plaintext[1]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(1),
+	o => \plaintext[1]~input_o\);
+
+-- Location: LCCOMB_X29_Y23_N24
+\reg_y~1\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~1_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(1))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[1]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(1),
+	datac => \plaintext[1]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~1_combout\);
+
+-- Location: FF_X29_Y23_N25
+\reg_y[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~1_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(1));
+
+-- Location: IOIBUF_X53_Y30_N8
+\key_in[1]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(1),
+	o => \key_in[1]~input_o\);
+
+-- Location: IOIBUF_X38_Y34_N22
+\key_in[4]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(4),
+	o => \key_in[4]~input_o\);
+
+-- Location: LCCOMB_X36_Y24_N22
+\reg_k2~5\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~5_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(4))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[4]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(4),
+	datac => \key_in[4]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~5_combout\);
+
+-- Location: IOIBUF_X36_Y0_N8
+\key_addr[0]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_addr(0),
+	o => \key_addr[0]~input_o\);
+
+-- Location: LCCOMB_X32_Y24_N12
+\reg_k0[0]~1\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0[0]~1_combout\ = (\key_we~input_o\ & !\key_addr[0]~input_o\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000000010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_we~input_o\,
+	datad => \key_addr[0]~input_o\,
+	combout => \reg_k0[0]~1_combout\);
+
+-- Location: LCCOMB_X36_Y24_N18
+\reg_k2[0]~1\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2[0]~1_combout\ = (!\u_ctrl|state.PRONTO~q\ & ((\u_ctrl|state.INICIO~q\) # ((\key_addr[1]~input_o\ & \reg_k0[0]~1_combout\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000000011111000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_addr[1]~input_o\,
+	datab => \reg_k0[0]~1_combout\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \u_ctrl|state.PRONTO~q\,
+	combout => \reg_k2[0]~1_combout\);
+
+-- Location: FF_X36_Y24_N23
+\reg_k2[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~5_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(4));
+
+-- Location: LCCOMB_X36_Y25_N22
+\reg_k1~6\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~6_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(4)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[4]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100101011001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[4]~input_o\,
+	datab => reg_k2(4),
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~6_combout\);
+
+-- Location: IOIBUF_X51_Y34_N15
+\key_addr[1]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_addr(1),
+	o => \key_addr[1]~input_o\);
+
+-- Location: LCCOMB_X36_Y24_N24
+\reg_k1[0]~2\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1[0]~2_combout\ = (!\u_ctrl|state.PRONTO~q\ & ((\u_ctrl|state.INICIO~q\) # ((\reg_k1[0]~1_combout\ & !\key_addr[1]~input_o\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000000011110010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \reg_k1[0]~1_combout\,
+	datab => \key_addr[1]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \u_ctrl|state.PRONTO~q\,
+	combout => \reg_k1[0]~2_combout\);
+
+-- Location: FF_X36_Y25_N23
+\reg_k1[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~6_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(4));
+
+-- Location: LCCOMB_X32_Y24_N16
+\reg_k0~6\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~6_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k1(4))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[4]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k1(4),
+	datac => \key_in[4]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~6_combout\);
+
+-- Location: LCCOMB_X32_Y24_N30
+\reg_k0[0]~2\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0[0]~2_combout\ = (!\u_ctrl|state.PRONTO~q\ & ((\u_ctrl|state.INICIO~q\) # ((!\key_addr[1]~input_o\ & \reg_k0[0]~1_combout\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101000101010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.PRONTO~q\,
+	datab => \key_addr[1]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \reg_k0[0]~1_combout\,
+	combout => \reg_k0[0]~2_combout\);
+
+-- Location: FF_X32_Y24_N17
+\reg_k0[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~6_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(4));
+
+-- Location: IOIBUF_X53_Y24_N22
+\key_in[8]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(8),
+	o => \key_in[8]~input_o\);
+
+-- Location: LCCOMB_X36_Y24_N12
+\reg_k2~9\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~9_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(8))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[8]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(8),
+	datac => \key_in[8]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~9_combout\);
+
+-- Location: FF_X36_Y24_N13
+\reg_k2[8]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~9_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(8));
+
+-- Location: LCCOMB_X35_Y24_N26
+\reg_k1~10\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~10_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(8)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[8]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100101011001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[8]~input_o\,
+	datab => reg_k2(8),
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~10_combout\);
+
+-- Location: FF_X35_Y24_N27
+\reg_k1[8]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~10_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(8));
+
+-- Location: LCCOMB_X32_Y24_N20
+\reg_k0~10\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~10_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(8)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[8]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[8]~input_o\,
+	datac => reg_k1(8),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~10_combout\);
+
+-- Location: FF_X32_Y24_N21
+\reg_k0[8]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~10_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(8));
+
+-- Location: IOIBUF_X45_Y34_N1
+\key_in[9]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(9),
+	o => \key_in[9]~input_o\);
+
+-- Location: LCCOMB_X35_Y23_N16
+\reg_k1~11\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~11_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(9))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[9]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(9),
+	datac => \key_in[9]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~11_combout\);
+
+-- Location: FF_X35_Y23_N17
+\reg_k1[9]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~11_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(9));
+
+-- Location: IOIBUF_X51_Y34_N22
+\key_in[12]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(12),
+	o => \key_in[12]~input_o\);
+
+-- Location: LCCOMB_X35_Y23_N24
+\reg_k0~14\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~14_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k1(12))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[12]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(12),
+	datac => \key_in[12]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~14_combout\);
+
+-- Location: FF_X35_Y23_N25
+\reg_k0[12]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~14_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(12));
+
+-- Location: LCCOMB_X37_Y24_N2
+\reg_k2~19\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~19_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(18)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[18]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[18]~input_o\,
+	datab => reg_k3(18),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~19_combout\);
+
+-- Location: FF_X37_Y24_N3
+\reg_k2[18]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~19_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(18));
+
+-- Location: LCCOMB_X36_Y25_N10
+\reg_k1~20\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~20_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(18)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[18]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[18]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k2(18),
+	combout => \reg_k1~20_combout\);
+
+-- Location: LCCOMB_X37_Y25_N22
+\reg_k1[18]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1[18]~feeder_combout\ = \reg_k1~20_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \reg_k1~20_combout\,
+	combout => \reg_k1[18]~feeder_combout\);
+
+-- Location: FF_X37_Y25_N23
+\reg_k1[18]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1[18]~feeder_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(18));
+
+-- Location: LCCOMB_X32_Y25_N14
+\reg_k0~20\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~20_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(18)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[18]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[18]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(18),
+	combout => \reg_k0~20_combout\);
+
+-- Location: FF_X32_Y25_N15
+\reg_k0[18]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~20_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(18));
+
+-- Location: IOIBUF_X53_Y26_N22
+\key_in[25]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(25),
+	o => \key_in[25]~input_o\);
+
+-- Location: LCCOMB_X37_Y25_N24
+\reg_k2~26\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~26_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(25)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[25]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[25]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(25),
+	combout => \reg_k2~26_combout\);
+
+-- Location: FF_X37_Y25_N25
+\reg_k2[25]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~26_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(25));
+
+-- Location: LCCOMB_X36_Y25_N2
+\reg_k1~27\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~27_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(25)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[25]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[25]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k2(25),
+	combout => \reg_k1~27_combout\);
+
+-- Location: FF_X36_Y25_N3
+\reg_k1[25]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~27_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(25));
+
+-- Location: LCCOMB_X32_Y25_N26
+\reg_k0~27\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~27_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(25)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[25]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110010011100100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => \key_in[25]~input_o\,
+	datac => reg_k1(25),
+	combout => \reg_k0~27_combout\);
+
+-- Location: FF_X32_Y25_N27
+\reg_k0[25]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~27_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(25));
+
+-- Location: IOIBUF_X36_Y34_N15
+\key_in[26]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(26),
+	o => \key_in[26]~input_o\);
+
+-- Location: LCCOMB_X32_Y25_N20
+\reg_k0~28\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~28_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k1(26))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[26]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1101100011011000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => reg_k1(26),
+	datac => \key_in[26]~input_o\,
+	combout => \reg_k0~28_combout\);
+
+-- Location: FF_X32_Y25_N21
+\reg_k0[26]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~28_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(26));
+
+-- Location: LCCOMB_X34_Y25_N30
+\reg_k2~30\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~30_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(29)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[29]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[29]~input_o\,
+	datac => reg_k3(29),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~30_combout\);
+
+-- Location: LCCOMB_X36_Y24_N14
+\reg_k2[29]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2[29]~feeder_combout\ = \reg_k2~30_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \reg_k2~30_combout\,
+	combout => \reg_k2[29]~feeder_combout\);
+
+-- Location: FF_X36_Y24_N15
+\reg_k2[29]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2[29]~feeder_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(29));
+
+-- Location: IOIBUF_X31_Y34_N22
+\key_in[29]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(29),
+	o => \key_in[29]~input_o\);
+
+-- Location: LCCOMB_X35_Y24_N24
+\reg_k1~31\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~31_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(29))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[29]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k2(29),
+	datac => \key_in[29]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~31_combout\);
+
+-- Location: FF_X35_Y24_N25
+\reg_k1[29]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~31_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(29));
+
+-- Location: LCCOMB_X31_Y24_N12
+\reg_k0~31\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~31_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(29)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[29]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[29]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(29),
+	combout => \reg_k0~31_combout\);
+
+-- Location: FF_X31_Y24_N13
+\reg_k0[29]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~31_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(29));
+
+-- Location: IOIBUF_X47_Y34_N22
+\key_in[30]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(30),
+	o => \key_in[30]~input_o\);
+
+-- Location: LCCOMB_X36_Y25_N18
+\reg_k1~32\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~32_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(30))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[30]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010111110100000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(30),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \key_in[30]~input_o\,
+	combout => \reg_k1~32_combout\);
+
+-- Location: FF_X36_Y25_N19
+\reg_k1[30]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~32_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(30));
+
+-- Location: LCCOMB_X36_Y25_N24
+\u_key|rot1[29]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(29) = reg_k1(30) $ (reg_k3(1))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k1(30),
+	datad => reg_k3(1),
+	combout => \u_key|rot1\(29));
+
+-- Location: LCCOMB_X35_Y24_N16
+\u_key|k3_out~117\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~117_combout\ = reg_k3(0) $ (reg_k1(29) $ (reg_k0(29) $ (!\u_key|rot1\(29))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(0),
+	datab => reg_k1(29),
+	datac => reg_k0(29),
+	datad => \u_key|rot1\(29),
+	combout => \u_key|k3_out~117_combout\);
+
+-- Location: LCCOMB_X35_Y24_N22
+\reg_k3[29]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[29]~feeder_combout\ = \u_key|k3_out~117_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~117_combout\,
+	combout => \reg_k3[29]~feeder_combout\);
+
+-- Location: LCCOMB_X35_Y24_N0
+\reg_k3[0]~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[0]~0_combout\ = (!\u_ctrl|state.PRONTO~q\ & ((\u_ctrl|state.INICIO~q\) # ((\reg_k1[0]~1_combout\ & \key_addr[1]~input_o\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000000011111000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \reg_k1[0]~1_combout\,
+	datab => \key_addr[1]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \u_ctrl|state.PRONTO~q\,
+	combout => \reg_k3[0]~0_combout\);
+
+-- Location: FF_X35_Y24_N23
+\reg_k3[29]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[29]~feeder_combout\,
+	asdata => \key_in[29]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(29));
+
+-- Location: LCCOMB_X32_Y25_N18
+\u_key|k3_out~143\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~143_combout\ = \u_key|rot1\(26) $ (reg_k0(26) $ (reg_k1(26) $ (!reg_k3(29))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_key|rot1\(26),
+	datab => reg_k0(26),
+	datac => reg_k1(26),
+	datad => reg_k3(29),
+	combout => \u_key|k3_out~143_combout\);
+
+-- Location: LCCOMB_X32_Y25_N22
+\reg_k3[26]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[26]~feeder_combout\ = \u_key|k3_out~143_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~143_combout\,
+	combout => \reg_k3[26]~feeder_combout\);
+
+-- Location: FF_X32_Y25_N23
+\reg_k3[26]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[26]~feeder_combout\,
+	asdata => \key_in[26]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(26));
+
+-- Location: LCCOMB_X35_Y25_N12
+\reg_k2~27\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~27_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(26)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[26]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[26]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(26),
+	combout => \reg_k2~27_combout\);
+
+-- Location: FF_X35_Y25_N13
+\reg_k2[26]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~27_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(26));
+
+-- Location: LCCOMB_X36_Y25_N8
+\reg_k1~28\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~28_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(26)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[26]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[26]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k2(26),
+	combout => \reg_k1~28_combout\);
+
+-- Location: FF_X36_Y25_N9
+\reg_k1[26]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~28_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(26));
+
+-- Location: LCCOMB_X32_Y25_N12
+\u_key|rot1[25]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(25) = reg_k1(26) $ (reg_k3(29))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(26),
+	datad => reg_k3(29),
+	combout => \u_key|rot1\(25));
+
+-- Location: LCCOMB_X32_Y25_N28
+\u_key|k3_out~142\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~142_combout\ = reg_k3(28) $ (reg_k0(25) $ (reg_k1(25) $ (!\u_key|rot1\(25))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(28),
+	datab => reg_k0(25),
+	datac => reg_k1(25),
+	datad => \u_key|rot1\(25),
+	combout => \u_key|k3_out~142_combout\);
+
+-- Location: LCCOMB_X32_Y25_N16
+\reg_k3[25]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[25]~feeder_combout\ = \u_key|k3_out~142_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~142_combout\,
+	combout => \reg_k3[25]~feeder_combout\);
+
+-- Location: FF_X32_Y25_N17
+\reg_k3[25]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[25]~feeder_combout\,
+	asdata => \key_in[25]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(25));
+
+-- Location: IOIBUF_X53_Y28_N22
+\key_in[23]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(23),
+	o => \key_in[23]~input_o\);
+
+-- Location: LCCOMB_X37_Y25_N12
+\reg_k1~25\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~25_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(23))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[23]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(23),
+	datab => \key_in[23]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~25_combout\);
+
+-- Location: FF_X36_Y25_N21
+\reg_k1[23]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	asdata => \reg_k1~25_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => VCC,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(23));
+
+-- Location: LCCOMB_X36_Y25_N20
+\u_key|rot1[22]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(22) = reg_k1(23) $ (reg_k3(26))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(23),
+	datad => reg_k3(26),
+	combout => \u_key|rot1\(22));
+
+-- Location: IOIBUF_X53_Y11_N1
+\key_in[22]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(22),
+	o => \key_in[22]~input_o\);
+
+-- Location: LCCOMB_X37_Y25_N0
+\reg_k1~24\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~24_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(22))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[22]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(22),
+	datac => \key_in[22]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~24_combout\);
+
+-- Location: FF_X37_Y25_N1
+\reg_k1[22]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~24_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(22));
+
+-- Location: LCCOMB_X35_Y23_N30
+\reg_k0~24\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~24_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(22)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[22]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[22]~input_o\,
+	datac => reg_k1(22),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~24_combout\);
+
+-- Location: FF_X35_Y23_N31
+\reg_k0[22]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~24_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(22));
+
+-- Location: LCCOMB_X35_Y25_N18
+\u_key|k3_out~139\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~139_combout\ = reg_k1(22) $ (reg_k3(25) $ (\u_key|rot1\(22) $ (!reg_k0(22))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(22),
+	datab => reg_k3(25),
+	datac => \u_key|rot1\(22),
+	datad => reg_k0(22),
+	combout => \u_key|k3_out~139_combout\);
+
+-- Location: LCCOMB_X35_Y25_N20
+\reg_k3[22]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[22]~feeder_combout\ = \u_key|k3_out~139_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~139_combout\,
+	combout => \reg_k3[22]~feeder_combout\);
+
+-- Location: FF_X35_Y25_N21
+\reg_k3[22]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[22]~feeder_combout\,
+	asdata => \key_in[22]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(22));
+
+-- Location: IOIBUF_X53_Y17_N1
+\key_in[19]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(19),
+	o => \key_in[19]~input_o\);
+
+-- Location: LCCOMB_X31_Y24_N22
+\reg_k0~22\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~22_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(20)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[20]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[20]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(20),
+	combout => \reg_k0~22_combout\);
+
+-- Location: FF_X31_Y24_N23
+\reg_k0[20]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~22_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(20));
+
+-- Location: LCCOMB_X32_Y24_N28
+\reg_k0~32\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~32_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(30)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[30]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[30]~input_o\,
+	datad => reg_k1(30),
+	combout => \reg_k0~32_combout\);
+
+-- Location: FF_X32_Y24_N29
+\reg_k0[30]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~32_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(30));
+
+-- Location: IOIBUF_X53_Y22_N1
+\key_in[2]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(2),
+	o => \key_in[2]~input_o\);
+
+-- Location: LCCOMB_X37_Y25_N2
+\reg_k2~3\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~3_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(2))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[2]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(2),
+	datab => \key_in[2]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~3_combout\);
+
+-- Location: FF_X37_Y25_N3
+\reg_k2[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~3_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(2));
+
+-- Location: LCCOMB_X36_Y25_N26
+\reg_k1~4\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~4_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(2)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[2]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[2]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k2(2),
+	combout => \reg_k1~4_combout\);
+
+-- Location: FF_X36_Y25_N27
+\reg_k1[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~4_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(2));
+
+-- Location: IOIBUF_X53_Y25_N1
+\key_in[13]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(13),
+	o => \key_in[13]~input_o\);
+
+-- Location: LCCOMB_X36_Y24_N30
+\reg_k2~14\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~14_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(13)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[13]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[13]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(13),
+	combout => \reg_k2~14_combout\);
+
+-- Location: FF_X36_Y24_N31
+\reg_k2[13]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~14_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(13));
+
+-- Location: LCCOMB_X35_Y23_N20
+\reg_k1~15\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~15_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(13)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[13]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[13]~input_o\,
+	datac => reg_k2(13),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~15_combout\);
+
+-- Location: FF_X35_Y23_N21
+\reg_k1[13]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~15_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(13));
+
+-- Location: LCCOMB_X32_Y24_N22
+\reg_k0~15\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~15_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(13)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[13]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[13]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(13),
+	combout => \reg_k0~15_combout\);
+
+-- Location: FF_X32_Y24_N23
+\reg_k0[13]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~15_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(13));
+
+-- Location: LCCOMB_X38_Y25_N2
+\u_key|rot1[17]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(17) = reg_k3(21) $ (reg_k1(18))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(21),
+	datad => reg_k1(18),
+	combout => \u_key|rot1\(17));
+
+-- Location: LCCOMB_X37_Y24_N20
+\reg_k2~18\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~18_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(17)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[17]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[17]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(17),
+	combout => \reg_k2~18_combout\);
+
+-- Location: FF_X37_Y24_N21
+\reg_k2[17]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~18_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(17));
+
+-- Location: IOIBUF_X45_Y34_N15
+\key_in[17]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(17),
+	o => \key_in[17]~input_o\);
+
+-- Location: LCCOMB_X37_Y24_N6
+\reg_k1~19\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~19_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(17))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[17]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100111111000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k2(17),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \key_in[17]~input_o\,
+	combout => \reg_k1~19_combout\);
+
+-- Location: FF_X37_Y24_N7
+\reg_k1[17]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~19_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(17));
+
+-- Location: LCCOMB_X31_Y24_N18
+\reg_k0~19\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~19_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(17)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[17]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100101011001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[17]~input_o\,
+	datab => reg_k1(17),
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~19_combout\);
+
+-- Location: FF_X31_Y24_N19
+\reg_k0[17]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~19_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(17));
+
+-- Location: LCCOMB_X38_Y25_N0
+\u_key|k3_out~134\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~134_combout\ = reg_k3(20) $ (\u_key|rot1\(17) $ (reg_k0(17) $ (!reg_k1(17))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(20),
+	datab => \u_key|rot1\(17),
+	datac => reg_k0(17),
+	datad => reg_k1(17),
+	combout => \u_key|k3_out~134_combout\);
+
+-- Location: LCCOMB_X38_Y25_N4
+\reg_k3[17]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[17]~feeder_combout\ = \u_key|k3_out~134_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~134_combout\,
+	combout => \reg_k3[17]~feeder_combout\);
+
+-- Location: FF_X38_Y25_N5
+\reg_k3[17]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[17]~feeder_combout\,
+	asdata => \key_in[17]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(17));
+
+-- Location: IOIBUF_X40_Y34_N8
+\key_in[14]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(14),
+	o => \key_in[14]~input_o\);
+
+-- Location: LCCOMB_X32_Y24_N4
+\reg_k0~16\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~16_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(14)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[14]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[14]~input_o\,
+	datac => reg_k1(14),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~16_combout\);
+
+-- Location: FF_X32_Y24_N5
+\reg_k0[14]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~16_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(14));
+
+-- Location: LCCOMB_X37_Y24_N8
+\u_key|rot1[14]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(14) = reg_k1(15) $ (reg_k3(18))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(15),
+	datad => reg_k3(18),
+	combout => \u_key|rot1\(14));
+
+-- Location: LCCOMB_X36_Y23_N28
+\u_key|k3_out~131\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~131_combout\ = reg_k1(14) $ (reg_k3(17) $ (reg_k0(14) $ (!\u_key|rot1\(14))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(14),
+	datab => reg_k3(17),
+	datac => reg_k0(14),
+	datad => \u_key|rot1\(14),
+	combout => \u_key|k3_out~131_combout\);
+
+-- Location: LCCOMB_X36_Y23_N6
+\reg_k3[14]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[14]~feeder_combout\ = \u_key|k3_out~131_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~131_combout\,
+	combout => \reg_k3[14]~feeder_combout\);
+
+-- Location: FF_X36_Y23_N7
+\reg_k3[14]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[14]~feeder_combout\,
+	asdata => \key_in[14]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(14));
+
+-- Location: LCCOMB_X36_Y24_N4
+\reg_k2~15\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~15_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(14)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[14]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110001011100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[14]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k3(14),
+	combout => \reg_k2~15_combout\);
+
+-- Location: FF_X36_Y24_N5
+\reg_k2[14]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~15_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(14));
+
+-- Location: LCCOMB_X36_Y24_N26
+\reg_k1~16\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~16_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(14)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[14]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110001011100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[14]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k2(14),
+	combout => \reg_k1~16_combout\);
+
+-- Location: FF_X37_Y24_N5
+\reg_k1[14]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	asdata => \reg_k1~16_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => VCC,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(14));
+
+-- Location: LCCOMB_X37_Y24_N4
+\u_key|rot1[13]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(13) = reg_k1(14) $ (reg_k3(17))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(14),
+	datad => reg_k3(17),
+	combout => \u_key|rot1\(13));
+
+-- Location: LCCOMB_X35_Y24_N18
+\u_key|k3_out~130\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~130_combout\ = reg_k3(16) $ (reg_k1(13) $ (reg_k0(13) $ (!\u_key|rot1\(13))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(16),
+	datab => reg_k1(13),
+	datac => reg_k0(13),
+	datad => \u_key|rot1\(13),
+	combout => \u_key|k3_out~130_combout\);
+
+-- Location: LCCOMB_X35_Y24_N28
+\reg_k3[13]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[13]~feeder_combout\ = \u_key|k3_out~130_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~130_combout\,
+	combout => \reg_k3[13]~feeder_combout\);
+
+-- Location: FF_X35_Y24_N29
+\reg_k3[13]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[13]~feeder_combout\,
+	asdata => \key_in[13]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(13));
+
+-- Location: LCCOMB_X35_Y23_N10
+\u_key|rot1[9]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(9) = reg_k1(10) $ (reg_k3(13))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(10),
+	datad => reg_k3(13),
+	combout => \u_key|rot1\(9));
+
+-- Location: LCCOMB_X35_Y23_N0
+\u_key|k3_out~126\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~126_combout\ = reg_k0(9) $ (reg_k1(9) $ (reg_k3(12) $ (!\u_key|rot1\(9))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(9),
+	datab => reg_k1(9),
+	datac => reg_k3(12),
+	datad => \u_key|rot1\(9),
+	combout => \u_key|k3_out~126_combout\);
+
+-- Location: LCCOMB_X38_Y24_N30
+\reg_k3[9]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[9]~feeder_combout\ = \u_key|k3_out~126_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~126_combout\,
+	combout => \reg_k3[9]~feeder_combout\);
+
+-- Location: FF_X38_Y24_N31
+\reg_k3[9]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[9]~feeder_combout\,
+	asdata => \key_in[9]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(9));
+
+-- Location: IOIBUF_X53_Y26_N15
+\key_in[6]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(6),
+	o => \key_in[6]~input_o\);
+
+-- Location: LCCOMB_X37_Y24_N14
+\reg_k1~8\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~8_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(6))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[6]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010111110100000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(6),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \key_in[6]~input_o\,
+	combout => \reg_k1~8_combout\);
+
+-- Location: FF_X37_Y24_N15
+\reg_k1[6]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~8_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(6));
+
+-- Location: LCCOMB_X38_Y24_N26
+\u_key|rot1[5]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(5) = reg_k3(9) $ (reg_k1(6))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(9),
+	datad => reg_k1(6),
+	combout => \u_key|rot1\(5));
+
+-- Location: IOIBUF_X38_Y34_N1
+\key_in[5]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(5),
+	o => \key_in[5]~input_o\);
+
+-- Location: LCCOMB_X35_Y25_N10
+\reg_k2~6\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~6_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(5)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[5]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[5]~input_o\,
+	datac => reg_k3(5),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~6_combout\);
+
+-- Location: FF_X35_Y25_N11
+\reg_k2[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~6_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(5));
+
+-- Location: LCCOMB_X37_Y24_N12
+\reg_k1~7\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~7_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(5)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[5]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101001010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[5]~input_o\,
+	datad => reg_k2(5),
+	combout => \reg_k1~7_combout\);
+
+-- Location: FF_X37_Y24_N13
+\reg_k1[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~7_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(5));
+
+-- Location: LCCOMB_X32_Y24_N10
+\reg_k0~7\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~7_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(5)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[5]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[5]~input_o\,
+	datad => reg_k1(5),
+	combout => \reg_k0~7_combout\);
+
+-- Location: FF_X32_Y24_N11
+\reg_k0[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~7_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(5));
+
+-- Location: LCCOMB_X38_Y24_N0
+\u_key|k3_out~122\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~122_combout\ = reg_k1(5) $ (reg_k3(8) $ (\u_key|rot1\(5) $ (!reg_k0(5))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(5),
+	datab => reg_k3(8),
+	datac => \u_key|rot1\(5),
+	datad => reg_k0(5),
+	combout => \u_key|k3_out~122_combout\);
+
+-- Location: LCCOMB_X35_Y25_N14
+\reg_k3[5]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[5]~feeder_combout\ = \u_key|k3_out~122_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~122_combout\,
+	combout => \reg_k3[5]~feeder_combout\);
+
+-- Location: FF_X35_Y25_N15
+\reg_k3[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[5]~feeder_combout\,
+	asdata => \key_in[5]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(5));
+
+-- Location: IOIBUF_X53_Y30_N1
+\key_in[3]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(3),
+	o => \key_in[3]~input_o\);
+
+-- Location: LCCOMB_X34_Y25_N20
+\reg_k3[6]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[6]~feeder_combout\ = \u_key|k3_out~123_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_key|k3_out~123_combout\,
+	combout => \reg_k3[6]~feeder_combout\);
+
+-- Location: FF_X34_Y25_N21
+\reg_k3[6]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[6]~feeder_combout\,
+	asdata => \key_in[6]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(6));
+
+-- Location: IOIBUF_X38_Y34_N15
+\key_in[10]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(10),
+	o => \key_in[10]~input_o\);
+
+-- Location: LCCOMB_X36_Y24_N10
+\reg_k2~11\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~11_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(10)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[10]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[10]~input_o\,
+	datac => reg_k3(10),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~11_combout\);
+
+-- Location: FF_X36_Y24_N11
+\reg_k2[10]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~11_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(10));
+
+-- Location: LCCOMB_X35_Y23_N6
+\reg_k1~12\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~12_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(10)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[10]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[10]~input_o\,
+	datac => reg_k2(10),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~12_combout\);
+
+-- Location: FF_X35_Y23_N7
+\reg_k1[10]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~12_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(10));
+
+-- Location: LCCOMB_X35_Y23_N22
+\reg_k0~13\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~13_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(11)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[11]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[11]~input_o\,
+	datac => reg_k1(11),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~13_combout\);
+
+-- Location: FF_X35_Y23_N23
+\reg_k0[11]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~13_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(11));
+
+-- Location: LCCOMB_X36_Y23_N8
+\reg_k2~13\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~13_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(12))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[12]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(12),
+	datab => \key_in[12]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~13_combout\);
+
+-- Location: FF_X36_Y23_N9
+\reg_k2[12]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~13_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(12));
+
+-- Location: LCCOMB_X35_Y23_N26
+\reg_k1~14\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~14_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(12)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[12]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[12]~input_o\,
+	datab => reg_k2(12),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~14_combout\);
+
+-- Location: FF_X35_Y23_N27
+\reg_k1[12]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~14_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(12));
+
+-- Location: LCCOMB_X35_Y23_N18
+\u_key|rot1[11]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(11) = reg_k1(12) $ (reg_k3(15))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(12),
+	datad => reg_k3(15),
+	combout => \u_key|rot1\(11));
+
+-- Location: LCCOMB_X35_Y23_N28
+\u_key|k3_out~128\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~128_combout\ = reg_k3(14) $ (reg_k1(11) $ (reg_k0(11) $ (!\u_key|rot1\(11))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(14),
+	datab => reg_k1(11),
+	datac => reg_k0(11),
+	datad => \u_key|rot1\(11),
+	combout => \u_key|k3_out~128_combout\);
+
+-- Location: LCCOMB_X34_Y23_N0
+\reg_k3[11]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[11]~feeder_combout\ = \u_key|k3_out~128_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~128_combout\,
+	combout => \reg_k3[11]~feeder_combout\);
+
+-- Location: IOIBUF_X53_Y22_N8
+\key_in[11]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(11),
+	o => \key_in[11]~input_o\);
+
+-- Location: FF_X34_Y23_N1
+\reg_k3[11]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[11]~feeder_combout\,
+	asdata => \key_in[11]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(11));
+
+-- Location: LCCOMB_X36_Y24_N8
+\reg_k2~12\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~12_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(11)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[11]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110001011100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[11]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k3(11),
+	combout => \reg_k2~12_combout\);
+
+-- Location: FF_X36_Y24_N9
+\reg_k2[11]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~12_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(11));
+
+-- Location: LCCOMB_X35_Y23_N4
+\reg_k1~13\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~13_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(11)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[11]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110111000100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[11]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datad => reg_k2(11),
+	combout => \reg_k1~13_combout\);
+
+-- Location: FF_X35_Y23_N5
+\reg_k1[11]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~13_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(11));
+
+-- Location: LCCOMB_X35_Y23_N8
+\u_key|rot1[10]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(10) = reg_k1(11) $ (reg_k3(14))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(11),
+	datad => reg_k3(14),
+	combout => \u_key|rot1\(10));
+
+-- Location: LCCOMB_X31_Y24_N28
+\reg_k0~12\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~12_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(10)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[10]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[10]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(10),
+	combout => \reg_k0~12_combout\);
+
+-- Location: FF_X31_Y24_N29
+\reg_k0[10]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~12_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(10));
+
+-- Location: LCCOMB_X35_Y23_N2
+\u_key|k3_out~127\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~127_combout\ = reg_k3(13) $ (reg_k1(10) $ (\u_key|rot1\(10) $ (!reg_k0(10))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(13),
+	datab => reg_k1(10),
+	datac => \u_key|rot1\(10),
+	datad => reg_k0(10),
+	combout => \u_key|k3_out~127_combout\);
+
+-- Location: LCCOMB_X34_Y25_N4
+\reg_k3[10]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[10]~feeder_combout\ = \u_key|k3_out~127_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~127_combout\,
+	combout => \reg_k3[10]~feeder_combout\);
+
+-- Location: FF_X34_Y25_N5
+\reg_k3[10]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[10]~feeder_combout\,
+	asdata => \key_in[10]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(10));
+
+-- Location: LCCOMB_X35_Y24_N30
+\u_key|rot1[7]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(7) = reg_k1(8) $ (reg_k3(11))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(8),
+	datad => reg_k3(11),
+	combout => \u_key|rot1\(7));
+
+-- Location: IOIBUF_X40_Y0_N1
+\key_in[7]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(7),
+	o => \key_in[7]~input_o\);
+
+-- Location: LCCOMB_X37_Y25_N8
+\reg_k1~9\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~9_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(7))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[7]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(7),
+	datac => \key_in[7]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~9_combout\);
+
+-- Location: FF_X37_Y25_N9
+\reg_k1[7]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~9_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(7));
+
+-- Location: LCCOMB_X31_Y24_N10
+\reg_k0~9\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~9_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(7)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[7]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[7]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(7),
+	combout => \reg_k0~9_combout\);
+
+-- Location: FF_X31_Y24_N11
+\reg_k0[7]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~9_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(7));
+
+-- Location: LCCOMB_X34_Y25_N0
+\u_key|k3_out~124\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~124_combout\ = reg_k1(7) $ (reg_k3(10) $ (\u_key|rot1\(7) $ (!reg_k0(7))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(7),
+	datab => reg_k3(10),
+	datac => \u_key|rot1\(7),
+	datad => reg_k0(7),
+	combout => \u_key|k3_out~124_combout\);
+
+-- Location: LCCOMB_X34_Y25_N22
+\reg_k3[7]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[7]~feeder_combout\ = \u_key|k3_out~124_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~124_combout\,
+	combout => \reg_k3[7]~feeder_combout\);
+
+-- Location: FF_X34_Y25_N23
+\reg_k3[7]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[7]~feeder_combout\,
+	asdata => \key_in[7]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(7));
+
+-- Location: LCCOMB_X34_Y25_N6
+\u_key|rot1[3]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(3) = reg_k3(7) $ (reg_k1(4))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(7),
+	datad => reg_k1(4),
+	combout => \u_key|rot1\(3));
+
+-- Location: LCCOMB_X34_Y25_N2
+\u_key|k3_out~120\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~120_combout\ = reg_k0(3) $ (reg_k3(6) $ (reg_k1(3) $ (!\u_key|rot1\(3))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(3),
+	datab => reg_k3(6),
+	datac => reg_k1(3),
+	datad => \u_key|rot1\(3),
+	combout => \u_key|k3_out~120_combout\);
+
+-- Location: LCCOMB_X34_Y25_N16
+\reg_k3[3]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[3]~feeder_combout\ = \u_key|k3_out~120_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~120_combout\,
+	combout => \reg_k3[3]~feeder_combout\);
+
+-- Location: FF_X34_Y25_N17
+\reg_k3[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[3]~feeder_combout\,
+	asdata => \key_in[3]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(3));
+
+-- Location: LCCOMB_X35_Y25_N24
+\reg_k2~4\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~4_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(3)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[3]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[3]~input_o\,
+	datac => reg_k3(3),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~4_combout\);
+
+-- Location: FF_X35_Y25_N25
+\reg_k2[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~4_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(3));
+
+-- Location: LCCOMB_X36_Y25_N4
+\reg_k1~5\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~5_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(3)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[3]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[3]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k2(3),
+	combout => \reg_k1~5_combout\);
+
+-- Location: FF_X36_Y25_N5
+\reg_k1[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~5_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(3));
+
+-- Location: LCCOMB_X34_Y25_N24
+\u_key|rot1[2]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(2) = reg_k1(3) $ (reg_k3(6))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(3),
+	datad => reg_k3(6),
+	combout => \u_key|rot1\(2));
+
+-- Location: LCCOMB_X35_Y25_N16
+\u_key|k3_out~119\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~119_combout\ = reg_k0(2) $ (reg_k1(2) $ (reg_k3(5) $ (!\u_key|rot1\(2))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(2),
+	datab => reg_k1(2),
+	datac => reg_k3(5),
+	datad => \u_key|rot1\(2),
+	combout => \u_key|k3_out~119_combout\);
+
+-- Location: LCCOMB_X35_Y25_N8
+\reg_k3[2]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[2]~feeder_combout\ = \u_key|k3_out~119_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~119_combout\,
+	combout => \reg_k3[2]~feeder_combout\);
+
+-- Location: FF_X35_Y25_N9
+\reg_k3[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[2]~feeder_combout\,
+	asdata => \key_in[2]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(2));
+
+-- Location: IOIBUF_X36_Y34_N1
+\key_in[31]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(31),
+	o => \key_in[31]~input_o\);
+
+-- Location: LCCOMB_X36_Y25_N12
+\reg_k1~33\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~33_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(31))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[31]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010110010101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(31),
+	datab => \key_in[31]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~33_combout\);
+
+-- Location: FF_X36_Y25_N13
+\reg_k1[31]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~33_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(31));
+
+-- Location: LCCOMB_X35_Y25_N4
+\u_key|rot1[30]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(30) = reg_k3(2) $ (reg_k1(31))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011110000111100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(2),
+	datac => reg_k1(31),
+	combout => \u_key|rot1\(30));
+
+-- Location: LCCOMB_X32_Y25_N6
+\u_key|k3_out~145\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~145_combout\ = reg_k1(30) $ (reg_k3(1) $ (reg_k0(30) $ (!\u_key|rot1\(30))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(30),
+	datab => reg_k3(1),
+	datac => reg_k0(30),
+	datad => \u_key|rot1\(30),
+	combout => \u_key|k3_out~145_combout\);
+
+-- Location: LCCOMB_X32_Y25_N2
+\reg_k3[30]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[30]~feeder_combout\ = \u_key|k3_out~145_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~145_combout\,
+	combout => \reg_k3[30]~feeder_combout\);
+
+-- Location: FF_X32_Y25_N3
+\reg_k3[30]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[30]~feeder_combout\,
+	asdata => \key_in[30]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(30));
+
+-- Location: LCCOMB_X36_Y24_N28
+\reg_k2~28\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~28_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(27)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[27]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110001011100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[27]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k3(27),
+	combout => \reg_k2~28_combout\);
+
+-- Location: FF_X36_Y24_N29
+\reg_k2[27]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~28_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(27));
+
+-- Location: LCCOMB_X35_Y24_N20
+\reg_k1~29\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~29_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(27)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[27]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100101011001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[27]~input_o\,
+	datab => reg_k2(27),
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~29_combout\);
+
+-- Location: FF_X35_Y24_N21
+\reg_k1[27]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~29_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(27));
+
+-- Location: LCCOMB_X31_Y24_N24
+\reg_k0~29\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~29_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(27)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[27]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[27]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(27),
+	combout => \reg_k0~29_combout\);
+
+-- Location: FF_X31_Y24_N25
+\reg_k0[27]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~29_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(27));
+
+-- Location: IOIBUF_X36_Y34_N8
+\key_in[0]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(0),
+	o => \key_in[0]~input_o\);
+
+-- Location: FF_X34_Y24_N23
+\u_ctrl|round_reg[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_ctrl|round_reg[2]~10_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sclr => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => \u_ctrl|round_reg\(2));
+
+-- Location: LCCOMB_X34_Y24_N4
+\u_key|k3_out[0]~110\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~110_combout\ = (\u_ctrl|round_reg\(2) & (((!\u_ctrl|round_reg\(3) & !\u_ctrl|round_reg\(1))))) # (!\u_ctrl|round_reg\(2) & ((\u_ctrl|round_reg\(4) & ((\u_ctrl|round_reg\(1)))) # (!\u_ctrl|round_reg\(4) & (\u_ctrl|round_reg\(3)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111000110100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(4),
+	datab => \u_ctrl|round_reg\(3),
+	datac => \u_ctrl|round_reg\(2),
+	datad => \u_ctrl|round_reg\(1),
+	combout => \u_key|k3_out[0]~110_combout\);
+
+-- Location: LCCOMB_X36_Y25_N28
+\reg_k0~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~0_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k1(0))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[0]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010110010101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(0),
+	datab => \key_in[0]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~0_combout\);
+
+-- Location: FF_X36_Y25_N29
+\reg_k0[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~0_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(0));
+
+-- Location: LCCOMB_X35_Y25_N0
+\u_key|k3_out[0]~108\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~108_combout\ = reg_k3(3) $ (reg_k3(4) $ (reg_k1(1) $ (!reg_k0(0))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(3),
+	datab => reg_k3(4),
+	datac => reg_k1(1),
+	datad => reg_k0(0),
+	combout => \u_key|k3_out[0]~108_combout\);
+
+-- Location: LCCOMB_X35_Y25_N30
+\u_key|k3_out[0]~109\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~109_combout\ = reg_k1(0) $ (\u_key|k3_out[0]~108_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(0),
+	datad => \u_key|k3_out[0]~108_combout\,
+	combout => \u_key|k3_out[0]~109_combout\);
+
+-- Location: LCCOMB_X34_Y24_N30
+\u_key|k3_out[0]~111\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~111_combout\ = (\u_ctrl|round_reg\(4) & ((\u_ctrl|round_reg\(1)) # (\u_ctrl|round_reg\(3) $ (!\u_ctrl|round_reg\(2))))) # (!\u_ctrl|round_reg\(4) & (\u_ctrl|round_reg\(1) & (\u_ctrl|round_reg\(3) $ (!\u_ctrl|round_reg\(2)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110101110000010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(4),
+	datab => \u_ctrl|round_reg\(3),
+	datac => \u_ctrl|round_reg\(2),
+	datad => \u_ctrl|round_reg\(1),
+	combout => \u_key|k3_out[0]~111_combout\);
+
+-- Location: LCCOMB_X34_Y24_N12
+\u_key|k3_out[0]~112\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~112_combout\ = (\u_ctrl|round_reg\(3) & ((\u_ctrl|round_reg\(1) & ((\u_ctrl|round_reg\(2)))) # (!\u_ctrl|round_reg\(1) & (\u_ctrl|round_reg\(4))))) # (!\u_ctrl|round_reg\(3) & (\u_ctrl|round_reg\(2) & (\u_ctrl|round_reg\(4) $ 
+-- (\u_ctrl|round_reg\(1)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1101000010101000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(4),
+	datab => \u_ctrl|round_reg\(3),
+	datac => \u_ctrl|round_reg\(2),
+	datad => \u_ctrl|round_reg\(1),
+	combout => \u_key|k3_out[0]~112_combout\);
+
+-- Location: LCCOMB_X34_Y24_N2
+\u_key|k3_out[0]~113\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~113_combout\ = (\u_ctrl|round_reg\(0) & (!\u_key|k3_out[0]~112_combout\ & ((!\u_key|k3_out[0]~111_combout\) # (!\u_ctrl|round_reg\(5))))) # (!\u_ctrl|round_reg\(0) & (\u_key|k3_out[0]~112_combout\ & ((\u_ctrl|round_reg\(5)) # 
+-- (!\u_key|k3_out[0]~111_combout\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0010001101001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|round_reg\(5),
+	datab => \u_ctrl|round_reg\(0),
+	datac => \u_key|k3_out[0]~111_combout\,
+	datad => \u_key|k3_out[0]~112_combout\,
+	combout => \u_key|k3_out[0]~113_combout\);
+
+-- Location: LCCOMB_X35_Y24_N10
+\u_key|k3_out[0]~115\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out[0]~115_combout\ = \u_key|k3_out[0]~109_combout\ $ (((\u_key|k3_out[0]~110_combout\ & ((\u_key|k3_out[0]~113_combout\))) # (!\u_key|k3_out[0]~110_combout\ & (\u_key|k3_out[0]~114_combout\))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0001111011010010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_key|k3_out[0]~114_combout\,
+	datab => \u_key|k3_out[0]~110_combout\,
+	datac => \u_key|k3_out[0]~109_combout\,
+	datad => \u_key|k3_out[0]~113_combout\,
+	combout => \u_key|k3_out[0]~115_combout\);
+
+-- Location: LCCOMB_X35_Y24_N12
+\reg_k3[0]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[0]~feeder_combout\ = \u_key|k3_out[0]~115_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out[0]~115_combout\,
+	combout => \reg_k3[0]~feeder_combout\);
+
+-- Location: FF_X35_Y24_N13
+\reg_k3[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[0]~feeder_combout\,
+	asdata => \key_in[0]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(0));
+
+-- Location: LCCOMB_X36_Y24_N6
+\reg_k2~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~0_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(0)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[0]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[0]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(0),
+	combout => \reg_k2~0_combout\);
+
+-- Location: FF_X36_Y24_N7
+\reg_k2[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~0_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(0));
+
+-- Location: LCCOMB_X36_Y25_N30
+\reg_k1~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~0_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(0)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[0]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101001010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[0]~input_o\,
+	datad => reg_k2(0),
+	combout => \reg_k1~0_combout\);
+
+-- Location: FF_X36_Y25_N31
+\reg_k1[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~0_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(0));
+
+-- Location: LCCOMB_X32_Y24_N26
+\reg_k0~33\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~33_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(31)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[31]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[31]~input_o\,
+	datad => reg_k1(31),
+	combout => \reg_k0~33_combout\);
+
+-- Location: FF_X32_Y24_N27
+\reg_k0[31]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~33_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(31));
+
+-- Location: LCCOMB_X35_Y25_N26
+\u_key|k3_out~118\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~118_combout\ = reg_k3(3) $ (\u_key|rot1\(30) $ (reg_k1(0) $ (!reg_k0(31))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(3),
+	datab => \u_key|rot1\(30),
+	datac => reg_k1(0),
+	datad => reg_k0(31),
+	combout => \u_key|k3_out~118_combout\);
+
+-- Location: LCCOMB_X35_Y24_N4
+\reg_k3[31]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[31]~feeder_combout\ = \u_key|k3_out~118_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~118_combout\,
+	combout => \reg_k3[31]~feeder_combout\);
+
+-- Location: FF_X35_Y24_N5
+\reg_k3[31]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[31]~feeder_combout\,
+	asdata => \key_in[31]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(31));
+
+-- Location: IOIBUF_X53_Y20_N22
+\key_in[28]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(28),
+	o => \key_in[28]~input_o\);
+
+-- Location: LCCOMB_X31_Y24_N30
+\reg_k0~30\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~30_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k1(28))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[28]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100111111000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k1(28),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \key_in[28]~input_o\,
+	combout => \reg_k0~30_combout\);
+
+-- Location: FF_X31_Y24_N31
+\reg_k0[28]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~30_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(28));
+
+-- Location: LCCOMB_X35_Y24_N6
+\u_key|k3_out~116\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~116_combout\ = reg_k3(0) $ (reg_k1(29) $ (\u_key|rot1\(27) $ (!reg_k0(28))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(0),
+	datab => reg_k1(29),
+	datac => \u_key|rot1\(27),
+	datad => reg_k0(28),
+	combout => \u_key|k3_out~116_combout\);
+
+-- Location: LCCOMB_X35_Y25_N6
+\reg_k3[28]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[28]~feeder_combout\ = \u_key|k3_out~116_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~116_combout\,
+	combout => \reg_k3[28]~feeder_combout\);
+
+-- Location: FF_X35_Y25_N7
+\reg_k3[28]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[28]~feeder_combout\,
+	asdata => \key_in[28]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(28));
+
+-- Location: LCCOMB_X39_Y24_N8
+\reg_k2~29\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~29_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(28)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[28]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[28]~input_o\,
+	datac => reg_k3(28),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~29_combout\);
+
+-- Location: FF_X39_Y24_N9
+\reg_k2[28]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~29_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(28));
+
+-- Location: LCCOMB_X35_Y24_N2
+\reg_k1~30\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~30_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(28))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[28]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111001111000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k2(28),
+	datad => \key_in[28]~input_o\,
+	combout => \reg_k1~30_combout\);
+
+-- Location: FF_X35_Y24_N3
+\reg_k1[28]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~30_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(28));
+
+-- Location: LCCOMB_X35_Y24_N8
+\u_key|rot1[27]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(27) = reg_k3(31) $ (reg_k1(28))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(31),
+	datad => reg_k1(28),
+	combout => \u_key|rot1\(27));
+
+-- Location: LCCOMB_X32_Y25_N0
+\u_key|k3_out~144\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~144_combout\ = reg_k1(27) $ (reg_k3(30) $ (reg_k0(27) $ (!\u_key|rot1\(27))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(27),
+	datab => reg_k3(30),
+	datac => reg_k0(27),
+	datad => \u_key|rot1\(27),
+	combout => \u_key|k3_out~144_combout\);
+
+-- Location: LCCOMB_X32_Y25_N4
+\reg_k3[27]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[27]~feeder_combout\ = \u_key|k3_out~144_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~144_combout\,
+	combout => \reg_k3[27]~feeder_combout\);
+
+-- Location: IOIBUF_X34_Y34_N8
+\key_in[27]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(27),
+	o => \key_in[27]~input_o\);
+
+-- Location: FF_X32_Y25_N5
+\reg_k3[27]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[27]~feeder_combout\,
+	asdata => \key_in[27]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(27));
+
+-- Location: LCCOMB_X37_Y25_N26
+\reg_k2~25\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~25_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(24)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[24]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[24]~input_o\,
+	datab => reg_k3(24),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~25_combout\);
+
+-- Location: FF_X37_Y25_N27
+\reg_k2[24]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~25_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(24));
+
+-- Location: IOIBUF_X43_Y0_N22
+\key_in[24]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(24),
+	o => \key_in[24]~input_o\);
+
+-- Location: LCCOMB_X37_Y25_N10
+\reg_k1~26\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~26_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(24))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[24]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111010110100000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datac => reg_k2(24),
+	datad => \key_in[24]~input_o\,
+	combout => \reg_k1~26_combout\);
+
+-- Location: FF_X37_Y25_N11
+\reg_k1[24]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~26_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(24));
+
+-- Location: LCCOMB_X36_Y25_N6
+\u_key|rot1[24]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(24) = reg_k3(28) $ (reg_k1(25))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(28),
+	datad => reg_k1(25),
+	combout => \u_key|rot1\(24));
+
+-- Location: LCCOMB_X36_Y25_N14
+\u_key|k3_out~141\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~141_combout\ = reg_k0(24) $ (reg_k3(27) $ (reg_k1(24) $ (!\u_key|rot1\(24))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(24),
+	datab => reg_k3(27),
+	datac => reg_k1(24),
+	datad => \u_key|rot1\(24),
+	combout => \u_key|k3_out~141_combout\);
+
+-- Location: LCCOMB_X38_Y25_N8
+\reg_k3[24]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[24]~feeder_combout\ = \u_key|k3_out~141_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~141_combout\,
+	combout => \reg_k3[24]~feeder_combout\);
+
+-- Location: FF_X38_Y25_N9
+\reg_k3[24]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[24]~feeder_combout\,
+	asdata => \key_in[24]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(24));
+
+-- Location: IOIBUF_X43_Y34_N22
+\key_in[21]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(21),
+	o => \key_in[21]~input_o\);
+
+-- Location: LCCOMB_X31_Y25_N20
+\reg_k0~23\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~23_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(21)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[21]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[21]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(21),
+	combout => \reg_k0~23_combout\);
+
+-- Location: FF_X31_Y25_N21
+\reg_k0[21]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~23_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(21));
+
+-- Location: LCCOMB_X37_Y25_N18
+\u_key|rot1[21]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(21) = reg_k1(22) $ (reg_k3(25))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k1(22),
+	datad => reg_k3(25),
+	combout => \u_key|rot1\(21));
+
+-- Location: LCCOMB_X37_Y25_N28
+\u_key|k3_out~138\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~138_combout\ = reg_k1(21) $ (reg_k3(24) $ (reg_k0(21) $ (!\u_key|rot1\(21))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(21),
+	datab => reg_k3(24),
+	datac => reg_k0(21),
+	datad => \u_key|rot1\(21),
+	combout => \u_key|k3_out~138_combout\);
+
+-- Location: LCCOMB_X38_Y25_N6
+\reg_k3[21]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[21]~feeder_combout\ = \u_key|k3_out~138_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~138_combout\,
+	combout => \reg_k3[21]~feeder_combout\);
+
+-- Location: FF_X38_Y25_N7
+\reg_k3[21]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[21]~feeder_combout\,
+	asdata => \key_in[21]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(21));
+
+-- Location: LCCOMB_X37_Y25_N4
+\reg_k2~22\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~22_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(21)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[21]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101001010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[21]~input_o\,
+	datad => reg_k3(21),
+	combout => \reg_k2~22_combout\);
+
+-- Location: FF_X37_Y25_N5
+\reg_k2[21]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~22_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(21));
+
+-- Location: LCCOMB_X37_Y25_N14
+\reg_k1~23\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~23_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(21))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[21]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k2(21),
+	datac => \key_in[21]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~23_combout\);
+
+-- Location: FF_X37_Y25_N15
+\reg_k1[21]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~23_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(21));
+
+-- Location: LCCOMB_X38_Y25_N30
+\u_key|rot1[20]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(20) = reg_k3(24) $ (reg_k1(21))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(24),
+	datad => reg_k1(21),
+	combout => \u_key|rot1\(20));
+
+-- Location: LCCOMB_X40_Y24_N2
+\u_key|k3_out~137\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~137_combout\ = reg_k3(23) $ (reg_k0(20) $ (reg_k1(20) $ (!\u_key|rot1\(20))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(23),
+	datab => reg_k0(20),
+	datac => reg_k1(20),
+	datad => \u_key|rot1\(20),
+	combout => \u_key|k3_out~137_combout\);
+
+-- Location: LCCOMB_X40_Y24_N28
+\reg_k3[20]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[20]~feeder_combout\ = \u_key|k3_out~137_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~137_combout\,
+	combout => \reg_k3[20]~feeder_combout\);
+
+-- Location: IOIBUF_X53_Y25_N8
+\key_in[20]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(20),
+	o => \key_in[20]~input_o\);
+
+-- Location: FF_X40_Y24_N29
+\reg_k3[20]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[20]~feeder_combout\,
+	asdata => \key_in[20]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(20));
+
+-- Location: LCCOMB_X39_Y24_N22
+\reg_k2~21\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~21_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(20))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[20]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100111111000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(20),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \key_in[20]~input_o\,
+	combout => \reg_k2~21_combout\);
+
+-- Location: FF_X37_Y24_N9
+\reg_k2[20]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	asdata => \reg_k2~21_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => VCC,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(20));
+
+-- Location: LCCOMB_X37_Y24_N28
+\reg_k1~22\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~22_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(20))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[20]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k2(20),
+	datac => \key_in[20]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~22_combout\);
+
+-- Location: FF_X37_Y24_N29
+\reg_k1[20]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~22_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(20));
+
+-- Location: LCCOMB_X32_Y24_N18
+\reg_k0~25\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~25_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(23)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[23]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[23]~input_o\,
+	datad => reg_k1(23),
+	combout => \reg_k0~25_combout\);
+
+-- Location: FF_X32_Y24_N19
+\reg_k0[23]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~25_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(23));
+
+-- Location: LCCOMB_X32_Y25_N30
+\u_key|rot1[23]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(23) = reg_k3(27) $ (reg_k1(24))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(27),
+	datad => reg_k1(24),
+	combout => \u_key|rot1\(23));
+
+-- Location: LCCOMB_X32_Y24_N6
+\u_key|k3_out~140\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~140_combout\ = reg_k3(26) $ (reg_k0(23) $ (\u_key|rot1\(23) $ (!reg_k1(23))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(26),
+	datab => reg_k0(23),
+	datac => \u_key|rot1\(23),
+	datad => reg_k1(23),
+	combout => \u_key|k3_out~140_combout\);
+
+-- Location: LCCOMB_X32_Y24_N8
+\reg_k3[23]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[23]~feeder_combout\ = \u_key|k3_out~140_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~140_combout\,
+	combout => \reg_k3[23]~feeder_combout\);
+
+-- Location: FF_X32_Y24_N9
+\reg_k3[23]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[23]~feeder_combout\,
+	asdata => \key_in[23]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(23));
+
+-- Location: LCCOMB_X37_Y24_N18
+\u_key|rot1[19]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(19) = reg_k1(20) $ (reg_k3(23))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k1(20),
+	datad => reg_k3(23),
+	combout => \u_key|rot1\(19));
+
+-- Location: LCCOMB_X38_Y24_N18
+\u_key|k3_out~136\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~136_combout\ = reg_k0(19) $ (reg_k1(19) $ (reg_k3(22) $ (!\u_key|rot1\(19))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(19),
+	datab => reg_k1(19),
+	datac => reg_k3(22),
+	datad => \u_key|rot1\(19),
+	combout => \u_key|k3_out~136_combout\);
+
+-- Location: LCCOMB_X38_Y24_N24
+\reg_k3[19]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[19]~feeder_combout\ = \u_key|k3_out~136_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~136_combout\,
+	combout => \reg_k3[19]~feeder_combout\);
+
+-- Location: FF_X38_Y24_N25
+\reg_k3[19]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[19]~feeder_combout\,
+	asdata => \key_in[19]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(19));
+
+-- Location: LCCOMB_X39_Y24_N26
+\reg_k2~20\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~20_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(19))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[19]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(19),
+	datac => \key_in[19]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~20_combout\);
+
+-- Location: FF_X39_Y24_N27
+\reg_k2[19]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~20_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(19));
+
+-- Location: LCCOMB_X37_Y25_N20
+\reg_k1~21\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~21_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(19)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[19]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[19]~input_o\,
+	datac => reg_k2(19),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~21_combout\);
+
+-- Location: FF_X37_Y25_N21
+\reg_k1[19]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~21_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(19));
+
+-- Location: LCCOMB_X38_Y25_N12
+\u_key|rot1[18]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(18) = reg_k3(22) $ (reg_k1(19))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(22),
+	datad => reg_k1(19),
+	combout => \u_key|rot1\(18));
+
+-- Location: LCCOMB_X38_Y25_N26
+\u_key|k3_out~135\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~135_combout\ = reg_k3(21) $ (reg_k1(18) $ (reg_k0(18) $ (!\u_key|rot1\(18))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(21),
+	datab => reg_k1(18),
+	datac => reg_k0(18),
+	datad => \u_key|rot1\(18),
+	combout => \u_key|k3_out~135_combout\);
+
+-- Location: LCCOMB_X39_Y24_N24
+\reg_k3[18]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[18]~feeder_combout\ = \u_key|k3_out~135_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~135_combout\,
+	combout => \reg_k3[18]~feeder_combout\);
+
+-- Location: IOIBUF_X53_Y17_N8
+\key_in[18]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(18),
+	o => \key_in[18]~input_o\);
+
+-- Location: FF_X39_Y24_N25
+\reg_k3[18]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[18]~feeder_combout\,
+	asdata => \key_in[18]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(18));
+
+-- Location: IOIBUF_X53_Y17_N22
+\key_in[15]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(15),
+	o => \key_in[15]~input_o\);
+
+-- Location: LCCOMB_X39_Y24_N6
+\reg_k2~16\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~16_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k3(15))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[15]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(15),
+	datac => \key_in[15]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k2~16_combout\);
+
+-- Location: FF_X39_Y24_N7
+\reg_k2[15]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k2~16_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(15));
+
+-- Location: LCCOMB_X37_Y24_N26
+\reg_k1~17\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~17_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(15)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[15]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101001010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[15]~input_o\,
+	datad => reg_k2(15),
+	combout => \reg_k1~17_combout\);
+
+-- Location: FF_X37_Y24_N27
+\reg_k1[15]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~17_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(15));
+
+-- Location: IOIBUF_X53_Y17_N15
+\key_in[16]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_key_in(16),
+	o => \key_in[16]~input_o\);
+
+-- Location: LCCOMB_X37_Y24_N16
+\reg_k1~18\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~18_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k2(16))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[16]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010111110100000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k2(16),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \key_in[16]~input_o\,
+	combout => \reg_k1~18_combout\);
+
+-- Location: FF_X37_Y24_N17
+\reg_k1[16]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~18_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(16));
+
+-- Location: LCCOMB_X39_Y24_N20
+\u_key|rot1[15]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(15) = reg_k3(19) $ (reg_k1(16))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k3(19),
+	datad => reg_k1(16),
+	combout => \u_key|rot1\(15));
+
+-- Location: LCCOMB_X39_Y24_N0
+\u_key|k3_out~132\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~132_combout\ = reg_k0(15) $ (reg_k3(18) $ (reg_k1(15) $ (!\u_key|rot1\(15))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(15),
+	datab => reg_k3(18),
+	datac => reg_k1(15),
+	datad => \u_key|rot1\(15),
+	combout => \u_key|k3_out~132_combout\);
+
+-- Location: LCCOMB_X39_Y24_N4
+\reg_k3[15]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[15]~feeder_combout\ = \u_key|k3_out~132_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~132_combout\,
+	combout => \reg_k3[15]~feeder_combout\);
+
+-- Location: FF_X39_Y24_N5
+\reg_k3[15]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[15]~feeder_combout\,
+	asdata => \key_in[15]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(15));
+
+-- Location: LCCOMB_X32_Y24_N0
+\reg_k0~18\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~18_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(16)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[16]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110001011100010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[16]~input_o\,
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => reg_k1(16),
+	combout => \reg_k0~18_combout\);
+
+-- Location: FF_X32_Y24_N1
+\reg_k0[16]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~18_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(16));
+
+-- Location: LCCOMB_X39_Y24_N18
+\u_key|rot1[16]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(16) = reg_k1(17) $ (reg_k3(20))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(17),
+	datad => reg_k3(20),
+	combout => \u_key|rot1\(16));
+
+-- Location: LCCOMB_X39_Y24_N10
+\u_key|k3_out~133\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~133_combout\ = reg_k1(16) $ (reg_k3(19) $ (reg_k0(16) $ (!\u_key|rot1\(16))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(16),
+	datab => reg_k3(19),
+	datac => reg_k0(16),
+	datad => \u_key|rot1\(16),
+	combout => \u_key|k3_out~133_combout\);
+
+-- Location: LCCOMB_X39_Y24_N30
+\reg_k3[16]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[16]~feeder_combout\ = \u_key|k3_out~133_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~133_combout\,
+	combout => \reg_k3[16]~feeder_combout\);
+
+-- Location: FF_X39_Y24_N31
+\reg_k3[16]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[16]~feeder_combout\,
+	asdata => \key_in[16]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(16));
+
+-- Location: LCCOMB_X36_Y23_N0
+\u_key|rot1[12]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(12) = reg_k3(16) $ (reg_k1(13))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(16),
+	datad => reg_k1(13),
+	combout => \u_key|rot1\(12));
+
+-- Location: LCCOMB_X36_Y23_N2
+\u_key|k3_out~129\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~129_combout\ = reg_k1(12) $ (reg_k0(12) $ (reg_k3(15) $ (!\u_key|rot1\(12))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(12),
+	datab => reg_k0(12),
+	datac => reg_k3(15),
+	datad => \u_key|rot1\(12),
+	combout => \u_key|k3_out~129_combout\);
+
+-- Location: LCCOMB_X36_Y23_N12
+\reg_k3[12]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[12]~feeder_combout\ = \u_key|k3_out~129_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~129_combout\,
+	combout => \reg_k3[12]~feeder_combout\);
+
+-- Location: FF_X36_Y23_N13
+\reg_k3[12]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[12]~feeder_combout\,
+	asdata => \key_in[12]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(12));
+
+-- Location: LCCOMB_X36_Y23_N22
+\u_key|rot1[8]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(8) = reg_k1(9) $ (reg_k3(12))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k1(9),
+	datad => reg_k3(12),
+	combout => \u_key|rot1\(8));
+
+-- Location: LCCOMB_X36_Y24_N20
+\u_key|k3_out~125\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~125_combout\ = reg_k3(11) $ (reg_k1(8) $ (reg_k0(8) $ (!\u_key|rot1\(8))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k3(11),
+	datab => reg_k1(8),
+	datac => reg_k0(8),
+	datad => \u_key|rot1\(8),
+	combout => \u_key|k3_out~125_combout\);
+
+-- Location: LCCOMB_X36_Y24_N0
+\reg_k3[8]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[8]~feeder_combout\ = \u_key|k3_out~125_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~125_combout\,
+	combout => \reg_k3[8]~feeder_combout\);
+
+-- Location: FF_X36_Y24_N1
+\reg_k3[8]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[8]~feeder_combout\,
+	asdata => \key_in[8]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(8));
+
+-- Location: LCCOMB_X37_Y24_N0
+\u_key|rot1[4]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(4) = reg_k1(5) $ (reg_k3(8))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101101001011010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(5),
+	datac => reg_k3(8),
+	combout => \u_key|rot1\(4));
+
+-- Location: LCCOMB_X34_Y25_N12
+\u_key|k3_out~121\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out~121_combout\ = reg_k1(4) $ (reg_k0(4) $ (\u_key|rot1\(4) $ (!reg_k3(7))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001101001",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k1(4),
+	datab => reg_k0(4),
+	datac => \u_key|rot1\(4),
+	datad => reg_k3(7),
+	combout => \u_key|k3_out~121_combout\);
+
+-- Location: LCCOMB_X34_Y25_N18
+\reg_k3[4]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[4]~feeder_combout\ = \u_key|k3_out~121_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out~121_combout\,
+	combout => \reg_k3[4]~feeder_combout\);
+
+-- Location: FF_X34_Y25_N19
+\reg_k3[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[4]~feeder_combout\,
+	asdata => \key_in[4]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(4));
+
+-- Location: LCCOMB_X35_Y25_N28
+\u_key|rot1[1]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|rot1\(1) = reg_k3(5) $ (reg_k1(2))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0000111111110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datac => reg_k3(5),
+	datad => reg_k1(2),
+	combout => \u_key|rot1\(1));
+
+-- Location: LCCOMB_X35_Y25_N22
+\u_key|k3_out[1]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_key|k3_out\(1) = reg_k0(1) $ (reg_k3(4) $ (reg_k1(1) $ (\u_key|rot1\(1))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0110100110010110",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(1),
+	datab => reg_k3(4),
+	datac => reg_k1(1),
+	datad => \u_key|rot1\(1),
+	combout => \u_key|k3_out\(1));
+
+-- Location: LCCOMB_X35_Y24_N14
+\reg_k3[1]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k3[1]~feeder_combout\ = \u_key|k3_out\(1)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \u_key|k3_out\(1),
+	combout => \reg_k3[1]~feeder_combout\);
+
+-- Location: FF_X35_Y24_N15
+\reg_k3[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k3[1]~feeder_combout\,
+	asdata => \key_in[1]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \reg_k3[0]~0_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k3(1));
+
+-- Location: LCCOMB_X36_Y25_N16
+\reg_k2~2\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k2~2_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k3(1)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[1]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[1]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k3(1),
+	combout => \reg_k2~2_combout\);
+
+-- Location: FF_X37_Y25_N17
+\reg_k2[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	asdata => \reg_k2~2_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => VCC,
+	ena => \reg_k2[0]~1_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k2(1));
+
+-- Location: LCCOMB_X36_Y25_N0
+\reg_k1~3\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k1~3_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k2(1)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[1]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100101011001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[1]~input_o\,
+	datab => reg_k2(1),
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k1~3_combout\);
+
+-- Location: FF_X36_Y25_N1
+\reg_k1[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k1~3_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k1[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k1(1));
+
+-- Location: LCCOMB_X32_Y25_N8
+\reg_k0~3\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~3_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(1)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[1]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110010011100100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => \key_in[1]~input_o\,
+	datac => reg_k1(1),
+	combout => \reg_k0~3_combout\);
+
+-- Location: FF_X32_Y25_N9
+\reg_k0[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~3_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(1));
+
+-- Location: LCCOMB_X29_Y23_N6
+\u_round|x_out[1]~1\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[1]~1_combout\ = reg_y(1) $ (reg_k0(1) $ (((reg_x(25) & reg_x(0)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(25),
+	datab => reg_y(1),
+	datac => reg_x(0),
+	datad => reg_k0(1),
+	combout => \u_round|x_out[1]~1_combout\);
+
+-- Location: LCCOMB_X29_Y23_N18
+\u_round|x_out[1]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(1) = reg_x(31) $ (\u_round|x_out[1]~1_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(31),
+	datad => \u_round|x_out[1]~1_combout\,
+	combout => \u_round|x_out\(1));
+
+-- Location: IOIBUF_X18_Y34_N15
+\plaintext[33]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(33),
+	o => \plaintext[33]~input_o\);
+
+-- Location: FF_X29_Y23_N19
+\reg_x[1]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(1),
+	asdata => \plaintext[33]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(1));
+
+-- Location: LCCOMB_X35_Y23_N12
+\reg_k0~11\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~11_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_k1(9))) # (!\u_ctrl|state.INICIO~q\ & ((\key_in[9]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_k1(9),
+	datac => \key_in[9]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~11_combout\);
+
+-- Location: FF_X35_Y23_N13
+\reg_k0[9]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~11_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(9));
+
+-- Location: LCCOMB_X31_Y23_N2
+\u_round|x_out[9]~9\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[9]~9_combout\ = reg_y(9) $ (reg_k0(9) $ (((reg_x(8) & reg_x(1)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(8),
+	datab => reg_y(9),
+	datac => reg_x(1),
+	datad => reg_k0(9),
+	combout => \u_round|x_out[9]~9_combout\);
+
+-- Location: LCCOMB_X31_Y23_N28
+\u_round|x_out[9]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(9) = reg_x(7) $ (\u_round|x_out[9]~9_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(7),
+	datad => \u_round|x_out[9]~9_combout\,
+	combout => \u_round|x_out\(9));
+
+-- Location: IOIBUF_X7_Y34_N1
+\plaintext[41]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(41),
+	o => \plaintext[41]~input_o\);
+
+-- Location: FF_X31_Y23_N29
+\reg_x[9]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(9),
+	asdata => \plaintext[41]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(9));
+
+-- Location: IOIBUF_X27_Y34_N1
+\plaintext[11]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(11),
+	o => \plaintext[11]~input_o\);
+
+-- Location: LCCOMB_X31_Y23_N12
+\reg_y~11\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~11_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(11))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[11]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(11),
+	datac => \plaintext[11]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~11_combout\);
+
+-- Location: FF_X31_Y23_N13
+\reg_y[11]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~11_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(11));
+
+-- Location: LCCOMB_X28_Y23_N8
+\u_round|x_out[3]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(3) = \u_round|x_out[3]~3_combout\ $ (reg_x(1))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_round|x_out[3]~3_combout\,
+	datad => reg_x(1),
+	combout => \u_round|x_out\(3));
+
+-- Location: IOIBUF_X27_Y34_N8
+\plaintext[35]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(35),
+	o => \plaintext[35]~input_o\);
+
+-- Location: FF_X28_Y23_N9
+\reg_x[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(3),
+	asdata => \plaintext[35]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(3));
+
+-- Location: LCCOMB_X31_Y23_N18
+\u_round|x_out[11]~11\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[11]~11_combout\ = reg_y(11) $ (reg_k0(11) $ (((reg_x(10) & reg_x(3)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(10),
+	datab => reg_y(11),
+	datac => reg_x(3),
+	datad => reg_k0(11),
+	combout => \u_round|x_out[11]~11_combout\);
+
+-- Location: LCCOMB_X31_Y23_N0
+\u_round|x_out[11]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(11) = reg_x(9) $ (\u_round|x_out[11]~11_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(9),
+	datad => \u_round|x_out[11]~11_combout\,
+	combout => \u_round|x_out\(11));
+
+-- Location: IOIBUF_X53_Y15_N1
+\plaintext[43]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(43),
+	o => \plaintext[43]~input_o\);
+
+-- Location: FF_X31_Y23_N1
+\reg_x[11]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(11),
+	asdata => \plaintext[43]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(11));
+
+-- Location: IOIBUF_X23_Y34_N22
+\plaintext[12]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(12),
+	o => \plaintext[12]~input_o\);
+
+-- Location: LCCOMB_X31_Y23_N14
+\reg_y~12\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~12_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(12))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[12]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(12),
+	datab => \plaintext[12]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~12_combout\);
+
+-- Location: FF_X31_Y23_N15
+\reg_y[12]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~12_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(12));
+
+-- Location: LCCOMB_X31_Y23_N24
+\u_round|x_out[12]~12\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[12]~12_combout\ = reg_y(12) $ (reg_k0(12) $ (((reg_x(4) & reg_x(11)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1000011101111000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(4),
+	datab => reg_x(11),
+	datac => reg_y(12),
+	datad => reg_k0(12),
+	combout => \u_round|x_out[12]~12_combout\);
+
+-- Location: LCCOMB_X31_Y23_N30
+\u_round|x_out[12]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(12) = reg_x(10) $ (\u_round|x_out[12]~12_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(10),
+	datad => \u_round|x_out[12]~12_combout\,
+	combout => \u_round|x_out\(12));
+
+-- Location: IOIBUF_X23_Y34_N15
+\plaintext[44]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(44),
+	o => \plaintext[44]~input_o\);
+
+-- Location: FF_X31_Y23_N31
+\reg_x[12]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(12),
+	asdata => \plaintext[44]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(12));
+
+-- Location: IOIBUF_X5_Y34_N15
+\plaintext[13]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(13),
+	o => \plaintext[13]~input_o\);
+
+-- Location: LCCOMB_X32_Y23_N22
+\reg_y~13\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~13_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(13)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[13]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1110010011100100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => \plaintext[13]~input_o\,
+	datac => reg_x(13),
+	combout => \reg_y~13_combout\);
+
+-- Location: FF_X32_Y23_N23
+\reg_y[13]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~13_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(13));
+
+-- Location: LCCOMB_X32_Y23_N2
+\u_round|x_out[13]~13\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[13]~13_combout\ = reg_y(13) $ (reg_k0(13) $ (((reg_x(5) & reg_x(12)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1000011101111000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(5),
+	datab => reg_x(12),
+	datac => reg_y(13),
+	datad => reg_k0(13),
+	combout => \u_round|x_out[13]~13_combout\);
+
+-- Location: LCCOMB_X32_Y23_N14
+\u_round|x_out[13]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(13) = reg_x(11) $ (\u_round|x_out[13]~13_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(11),
+	datad => \u_round|x_out[13]~13_combout\,
+	combout => \u_round|x_out\(13));
+
+-- Location: IOIBUF_X36_Y0_N22
+\plaintext[45]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(45),
+	o => \plaintext[45]~input_o\);
+
+-- Location: FF_X32_Y23_N15
+\reg_x[13]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(13),
+	asdata => \plaintext[45]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(13));
+
+-- Location: IOIBUF_X53_Y16_N8
+\plaintext[15]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(15),
+	o => \plaintext[15]~input_o\);
+
+-- Location: LCCOMB_X32_Y23_N18
+\reg_y~15\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~15_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(15))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[15]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010110010101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(15),
+	datab => \plaintext[15]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~15_combout\);
+
+-- Location: FF_X32_Y23_N19
+\reg_y[15]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~15_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(15));
+
+-- Location: LCCOMB_X32_Y24_N14
+\reg_k0~17\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~17_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(15)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[15]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_ctrl|state.INICIO~q\,
+	datac => \key_in[15]~input_o\,
+	datad => reg_k1(15),
+	combout => \reg_k0~17_combout\);
+
+-- Location: FF_X32_Y24_N15
+\reg_k0[15]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~17_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(15));
+
+-- Location: IOIBUF_X20_Y34_N22
+\plaintext[5]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(5),
+	o => \plaintext[5]~input_o\);
+
+-- Location: LCCOMB_X28_Y23_N24
+\reg_y~5\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~5_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(5))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[5]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(5),
+	datac => \plaintext[5]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~5_combout\);
+
+-- Location: FF_X28_Y23_N25
+\reg_y[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~5_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(5));
+
+-- Location: LCCOMB_X28_Y23_N10
+\u_round|x_out[5]~5\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[5]~5_combout\ = reg_y(5) $ (reg_k0(5) $ (((reg_x(4) & reg_x(29)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(4),
+	datab => reg_y(5),
+	datac => reg_x(29),
+	datad => reg_k0(5),
+	combout => \u_round|x_out[5]~5_combout\);
+
+-- Location: LCCOMB_X28_Y23_N16
+\u_round|x_out[5]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(5) = reg_x(3) $ (\u_round|x_out[5]~5_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(3),
+	datad => \u_round|x_out[5]~5_combout\,
+	combout => \u_round|x_out\(5));
+
+-- Location: IOIBUF_X20_Y0_N8
+\plaintext[37]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(37),
+	o => \plaintext[37]~input_o\);
+
+-- Location: FF_X28_Y23_N17
+\reg_x[5]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(5),
+	asdata => \plaintext[37]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(5));
+
+-- Location: IOIBUF_X0_Y12_N1
+\plaintext[7]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(7),
+	o => \plaintext[7]~input_o\);
+
+-- Location: LCCOMB_X28_Y23_N4
+\reg_y~7\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~7_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(7))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[7]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(7),
+	datab => \plaintext[7]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~7_combout\);
+
+-- Location: FF_X28_Y23_N5
+\reg_y[7]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~7_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(7));
+
+-- Location: IOIBUF_X7_Y34_N8
+\plaintext[23]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(23),
+	o => \plaintext[23]~input_o\);
+
+-- Location: LCCOMB_X34_Y23_N8
+\reg_y~23\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~23_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(23))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[23]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(23),
+	datac => \plaintext[23]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~23_combout\);
+
+-- Location: FF_X34_Y23_N9
+\reg_y[23]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~23_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(23));
+
+-- Location: LCCOMB_X34_Y23_N10
+\u_round|x_out[23]~23\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[23]~23_combout\ = reg_y(23) $ (reg_k0(23) $ (((reg_x(22) & reg_x(15)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(22),
+	datab => reg_y(23),
+	datac => reg_x(15),
+	datad => reg_k0(23),
+	combout => \u_round|x_out[23]~23_combout\);
+
+-- Location: LCCOMB_X34_Y23_N20
+\u_round|x_out[23]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(23) = reg_x(21) $ (\u_round|x_out[23]~23_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(21),
+	datad => \u_round|x_out[23]~23_combout\,
+	combout => \u_round|x_out\(23));
+
+-- Location: IOIBUF_X53_Y7_N8
+\plaintext[55]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(55),
+	o => \plaintext[55]~input_o\);
+
+-- Location: FF_X34_Y23_N21
+\reg_x[23]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(23),
+	asdata => \plaintext[55]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(23));
+
+-- Location: LCCOMB_X37_Y25_N16
+\reg_k0~26\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~26_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(24)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[24]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[24]~input_o\,
+	datab => reg_k1(24),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~26_combout\);
+
+-- Location: LCCOMB_X32_Y25_N24
+\reg_k0[24]~feeder\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0[24]~feeder_combout\ = \reg_k0~26_combout\
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111111100000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datad => \reg_k0~26_combout\,
+	combout => \reg_k0[24]~feeder_combout\);
+
+-- Location: FF_X32_Y25_N25
+\reg_k0[24]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0[24]~feeder_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(24));
+
+-- Location: IOIBUF_X38_Y0_N1
+\plaintext[24]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(24),
+	o => \plaintext[24]~input_o\);
+
+-- Location: LCCOMB_X34_Y23_N2
+\reg_y~24\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~24_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(24)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[24]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \plaintext[24]~input_o\,
+	datac => reg_x(24),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~24_combout\);
+
+-- Location: FF_X34_Y23_N3
+\reg_y[24]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~24_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(24));
+
+-- Location: LCCOMB_X34_Y23_N16
+\u_round|x_out[24]~24\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[24]~24_combout\ = reg_k0(24) $ (reg_y(24) $ (((reg_x(16) & reg_x(23)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1000011101111000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(16),
+	datab => reg_x(23),
+	datac => reg_k0(24),
+	datad => reg_y(24),
+	combout => \u_round|x_out[24]~24_combout\);
+
+-- Location: LCCOMB_X34_Y23_N22
+\u_round|x_out[24]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(24) = reg_x(22) $ (\u_round|x_out[24]~24_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(22),
+	datad => \u_round|x_out[24]~24_combout\,
+	combout => \u_round|x_out\(24));
+
+-- Location: IOIBUF_X53_Y23_N22
+\plaintext[56]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(56),
+	o => \plaintext[56]~input_o\);
+
+-- Location: FF_X34_Y23_N23
+\reg_x[24]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(24),
+	asdata => \plaintext[56]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(24));
+
+-- Location: LCCOMB_X29_Y23_N2
+\u_round|x_out[25]~25\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[25]~25_combout\ = reg_y(25) $ (reg_k0(25) $ (((reg_x(24) & reg_x(17)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001011010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(25),
+	datab => reg_x(24),
+	datac => reg_k0(25),
+	datad => reg_x(17),
+	combout => \u_round|x_out[25]~25_combout\);
+
+-- Location: LCCOMB_X29_Y23_N26
+\u_round|x_out[25]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(25) = reg_x(23) $ (\u_round|x_out[25]~25_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(23),
+	datad => \u_round|x_out[25]~25_combout\,
+	combout => \u_round|x_out\(25));
+
+-- Location: IOIBUF_X14_Y34_N15
+\plaintext[57]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(57),
+	o => \plaintext[57]~input_o\);
+
+-- Location: FF_X29_Y23_N27
+\reg_x[25]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(25),
+	asdata => \plaintext[57]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(25));
+
+-- Location: IOIBUF_X53_Y8_N15
+\plaintext[27]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(27),
+	o => \plaintext[27]~input_o\);
+
+-- Location: LCCOMB_X30_Y24_N28
+\reg_y~27\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~27_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(27))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[27]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(27),
+	datac => \plaintext[27]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~27_combout\);
+
+-- Location: FF_X30_Y24_N29
+\reg_y[27]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~27_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(27));
+
+-- Location: LCCOMB_X30_Y24_N20
+\u_round|x_out[27]~27\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[27]~27_combout\ = reg_y(27) $ (reg_k0(27) $ (((reg_x(26) & reg_x(19)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(26),
+	datab => reg_y(27),
+	datac => reg_x(19),
+	datad => reg_k0(27),
+	combout => \u_round|x_out[27]~27_combout\);
+
+-- Location: LCCOMB_X30_Y24_N30
+\u_round|x_out[27]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(27) = reg_x(25) $ (\u_round|x_out[27]~27_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(25),
+	datad => \u_round|x_out[27]~27_combout\,
+	combout => \u_round|x_out\(27));
+
+-- Location: IOIBUF_X29_Y0_N8
+\plaintext[59]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(59),
+	o => \plaintext[59]~input_o\);
+
+-- Location: FF_X30_Y24_N31
+\reg_x[27]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(27),
+	asdata => \plaintext[59]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(27));
+
+-- Location: IOIBUF_X40_Y0_N22
+\plaintext[16]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(16),
+	o => \plaintext[16]~input_o\);
+
+-- Location: LCCOMB_X32_Y23_N0
+\reg_y~16\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~16_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(16))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[16]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010111110100000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(16),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \plaintext[16]~input_o\,
+	combout => \reg_y~16_combout\);
+
+-- Location: FF_X32_Y23_N1
+\reg_y[16]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~16_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(16));
+
+-- Location: IOIBUF_X40_Y0_N8
+\plaintext[8]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(8),
+	o => \plaintext[8]~input_o\);
+
+-- Location: LCCOMB_X32_Y23_N16
+\reg_y~8\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~8_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(8))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[8]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100111111000000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(8),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \plaintext[8]~input_o\,
+	combout => \reg_y~8_combout\);
+
+-- Location: FF_X32_Y23_N17
+\reg_y[8]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~8_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(8));
+
+-- Location: LCCOMB_X32_Y23_N12
+\u_round|x_out[8]~8\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[8]~8_combout\ = reg_y(8) $ (reg_k0(8) $ (((reg_x(7) & reg_x(0)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(7),
+	datab => reg_y(8),
+	datac => reg_x(0),
+	datad => reg_k0(8),
+	combout => \u_round|x_out[8]~8_combout\);
+
+-- Location: LCCOMB_X32_Y23_N4
+\u_round|x_out[8]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(8) = reg_x(6) $ (\u_round|x_out[8]~8_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(6),
+	datad => \u_round|x_out[8]~8_combout\,
+	combout => \u_round|x_out\(8));
+
+-- Location: IOIBUF_X0_Y9_N8
+\plaintext[40]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(40),
+	o => \plaintext[40]~input_o\);
+
+-- Location: FF_X32_Y23_N5
+\reg_x[8]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(8),
+	asdata => \plaintext[40]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(8));
+
+-- Location: LCCOMB_X32_Y23_N28
+\u_round|x_out[16]~16\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[16]~16_combout\ = reg_y(16) $ (reg_k0(16) $ (((reg_x(15) & reg_x(8)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(15),
+	datab => reg_y(16),
+	datac => reg_x(8),
+	datad => reg_k0(16),
+	combout => \u_round|x_out[16]~16_combout\);
+
+-- Location: LCCOMB_X34_Y23_N12
+\u_round|x_out[16]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(16) = reg_x(14) $ (\u_round|x_out[16]~16_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(14),
+	datad => \u_round|x_out[16]~16_combout\,
+	combout => \u_round|x_out\(16));
+
+-- Location: IOIBUF_X53_Y6_N15
+\plaintext[48]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(48),
+	o => \plaintext[48]~input_o\);
+
+-- Location: FF_X34_Y23_N13
+\reg_x[16]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(16),
+	asdata => \plaintext[48]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(16));
+
+-- Location: IOIBUF_X38_Y0_N15
+\plaintext[18]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(18),
+	o => \plaintext[18]~input_o\);
+
+-- Location: LCCOMB_X38_Y24_N4
+\reg_y~18\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~18_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(18))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[18]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010111110100000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(18),
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => \plaintext[18]~input_o\,
+	combout => \reg_y~18_combout\);
+
+-- Location: FF_X38_Y24_N5
+\reg_y[18]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~18_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(18));
+
+-- Location: LCCOMB_X30_Y24_N18
+\u_round|x_out[26]~26\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[26]~26_combout\ = reg_y(26) $ (reg_k0(26) $ (((reg_x(25) & reg_x(18)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001011010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(26),
+	datab => reg_x(25),
+	datac => reg_k0(26),
+	datad => reg_x(18),
+	combout => \u_round|x_out[26]~26_combout\);
+
+-- Location: LCCOMB_X30_Y24_N12
+\u_round|x_out[26]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(26) = reg_x(24) $ (\u_round|x_out[26]~26_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(24),
+	datad => \u_round|x_out[26]~26_combout\,
+	combout => \u_round|x_out\(26));
+
+-- Location: IOIBUF_X29_Y34_N15
+\plaintext[58]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(58),
+	o => \plaintext[58]~input_o\);
+
+-- Location: FF_X30_Y24_N13
+\reg_x[26]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(26),
+	asdata => \plaintext[58]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(26));
+
+-- Location: LCCOMB_X30_Y24_N0
+\reg_y~2\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~2_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(2)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[2]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[2]~input_o\,
+	datac => reg_x(2),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~2_combout\);
+
+-- Location: FF_X30_Y24_N1
+\reg_y[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~2_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(2));
+
+-- Location: LCCOMB_X32_Y24_N2
+\reg_k0~4\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~4_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(2)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[2]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100101011001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \key_in[2]~input_o\,
+	datab => reg_k1(2),
+	datac => \u_ctrl|state.INICIO~q\,
+	combout => \reg_k0~4_combout\);
+
+-- Location: FF_X32_Y24_N3
+\reg_k0[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~4_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(2));
+
+-- Location: LCCOMB_X29_Y23_N16
+\u_round|x_out[2]~2\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[2]~2_combout\ = reg_y(2) $ (reg_k0(2) $ (((reg_x(1) & reg_x(26)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1000011101111000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(1),
+	datab => reg_x(26),
+	datac => reg_y(2),
+	datad => reg_k0(2),
+	combout => \u_round|x_out[2]~2_combout\);
+
+-- Location: LCCOMB_X29_Y23_N0
+\u_round|x_out[2]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(2) = reg_x(0) $ (\u_round|x_out[2]~2_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(0),
+	datad => \u_round|x_out[2]~2_combout\,
+	combout => \u_round|x_out\(2));
+
+-- Location: IOIBUF_X53_Y8_N22
+\plaintext[34]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(34),
+	o => \plaintext[34]~input_o\);
+
+-- Location: FF_X29_Y23_N1
+\reg_x[2]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(2),
+	asdata => \plaintext[34]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(2));
+
+-- Location: LCCOMB_X31_Y23_N8
+\u_round|x_out[10]~10\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[10]~10_combout\ = reg_y(10) $ (reg_k0(10) $ (((reg_x(9) & reg_x(2)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001011010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(10),
+	datab => reg_x(9),
+	datac => reg_k0(10),
+	datad => reg_x(2),
+	combout => \u_round|x_out[10]~10_combout\);
+
+-- Location: LCCOMB_X31_Y23_N22
+\u_round|x_out[10]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(10) = \u_round|x_out[10]~10_combout\ $ (reg_x(8))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \u_round|x_out[10]~10_combout\,
+	datad => reg_x(8),
+	combout => \u_round|x_out\(10));
+
+-- Location: IOIBUF_X14_Y0_N1
+\plaintext[42]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(42),
+	o => \plaintext[42]~input_o\);
+
+-- Location: FF_X31_Y23_N23
+\reg_x[10]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(10),
+	asdata => \plaintext[42]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(10));
+
+-- Location: LCCOMB_X38_Y24_N2
+\u_round|x_out[18]~18\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[18]~18_combout\ = reg_k0(18) $ (reg_y(18) $ (((reg_x(17) & reg_x(10)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001011010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(18),
+	datab => reg_x(17),
+	datac => reg_y(18),
+	datad => reg_x(10),
+	combout => \u_round|x_out[18]~18_combout\);
+
+-- Location: LCCOMB_X38_Y24_N22
+\u_round|x_out[18]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(18) = reg_x(16) $ (\u_round|x_out[18]~18_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(16),
+	datad => \u_round|x_out[18]~18_combout\,
+	combout => \u_round|x_out\(18));
+
+-- Location: IOIBUF_X47_Y0_N15
+\plaintext[50]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(50),
+	o => \plaintext[50]~input_o\);
+
+-- Location: FF_X38_Y24_N23
+\reg_x[18]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(18),
+	asdata => \plaintext[50]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(18));
+
+-- Location: LCCOMB_X31_Y23_N20
+\reg_y~20\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~20_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(20)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[20]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[20]~input_o\,
+	datab => reg_x(20),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~20_combout\);
+
+-- Location: FF_X31_Y23_N21
+\reg_y[20]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~20_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(20));
+
+-- Location: LCCOMB_X31_Y23_N6
+\u_round|x_out[20]~20\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[20]~20_combout\ = reg_y(20) $ (reg_k0(20) $ (((reg_x(12) & reg_x(19)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011000111100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(12),
+	datab => reg_y(20),
+	datac => reg_k0(20),
+	datad => reg_x(19),
+	combout => \u_round|x_out[20]~20_combout\);
+
+-- Location: LCCOMB_X31_Y23_N16
+\u_round|x_out[20]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(20) = reg_x(18) $ (\u_round|x_out[20]~20_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(18),
+	datad => \u_round|x_out[20]~20_combout\,
+	combout => \u_round|x_out\(20));
+
+-- Location: IOIBUF_X53_Y9_N8
+\plaintext[52]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(52),
+	o => \plaintext[52]~input_o\);
+
+-- Location: FF_X31_Y23_N17
+\reg_x[20]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(20),
+	asdata => \plaintext[52]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(20));
+
+-- Location: LCCOMB_X30_Y24_N10
+\u_round|x_out[28]~28\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[28]~28_combout\ = reg_y(28) $ (reg_k0(28) $ (((reg_x(27) & reg_x(20)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001100110",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(28),
+	datab => reg_k0(28),
+	datac => reg_x(27),
+	datad => reg_x(20),
+	combout => \u_round|x_out[28]~28_combout\);
+
+-- Location: LCCOMB_X30_Y24_N24
+\u_round|x_out[28]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(28) = reg_x(26) $ (\u_round|x_out[28]~28_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(26),
+	datad => \u_round|x_out[28]~28_combout\,
+	combout => \u_round|x_out\(28));
+
+-- Location: IOIBUF_X27_Y0_N22
+\plaintext[60]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(60),
+	o => \plaintext[60]~input_o\);
+
+-- Location: FF_X30_Y24_N25
+\reg_x[28]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(28),
+	asdata => \plaintext[60]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(28));
+
+-- Location: IOIBUF_X3_Y34_N1
+\plaintext[30]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(30),
+	o => \plaintext[30]~input_o\);
+
+-- Location: LCCOMB_X29_Y23_N20
+\reg_y~30\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~30_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(30))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[30]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1010101011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(30),
+	datac => \plaintext[30]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~30_combout\);
+
+-- Location: FF_X29_Y23_N21
+\reg_y[30]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~30_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(30));
+
+-- Location: LCCOMB_X29_Y23_N4
+\u_round|x_out[30]~30\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[30]~30_combout\ = reg_y(30) $ (reg_k0(30) $ (((reg_x(22) & reg_x(29)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(22),
+	datab => reg_y(30),
+	datac => reg_x(29),
+	datad => reg_k0(30),
+	combout => \u_round|x_out[30]~30_combout\);
+
+-- Location: LCCOMB_X28_Y23_N14
+\u_round|x_out[30]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(30) = reg_x(28) $ (\u_round|x_out[30]~30_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(28),
+	datad => \u_round|x_out[30]~30_combout\,
+	combout => \u_round|x_out\(30));
+
+-- Location: IOIBUF_X0_Y14_N1
+\plaintext[62]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(62),
+	o => \plaintext[62]~input_o\);
+
+-- Location: FF_X28_Y23_N15
+\reg_x[30]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(30),
+	asdata => \plaintext[62]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(30));
+
+-- Location: LCCOMB_X31_Y24_N4
+\reg_k0~8\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_k0~8_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_k1(6)))) # (!\u_ctrl|state.INICIO~q\ & (\key_in[6]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111110000001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \key_in[6]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_k1(6),
+	combout => \reg_k0~8_combout\);
+
+-- Location: FF_X31_Y24_N5
+\reg_k0[6]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_k0~8_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \reg_k0[0]~2_combout\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_k0(6));
+
+-- Location: LCCOMB_X28_Y23_N0
+\u_round|x_out[6]~6\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[6]~6_combout\ = reg_y(6) $ (reg_k0(6) $ (((reg_x(5) & reg_x(30)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001010101101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(6),
+	datab => reg_x(5),
+	datac => reg_x(30),
+	datad => reg_k0(6),
+	combout => \u_round|x_out[6]~6_combout\);
+
+-- Location: LCCOMB_X28_Y23_N18
+\u_round|x_out[6]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(6) = reg_x(4) $ (\u_round|x_out[6]~6_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(4),
+	datad => \u_round|x_out[6]~6_combout\,
+	combout => \u_round|x_out\(6));
+
+-- Location: IOIBUF_X0_Y13_N22
+\plaintext[38]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(38),
+	o => \plaintext[38]~input_o\);
+
+-- Location: FF_X28_Y23_N19
+\reg_x[6]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(6),
+	asdata => \plaintext[38]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(6));
+
+-- Location: LCCOMB_X28_Y23_N2
+\u_round|x_out[7]~7\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[7]~7_combout\ = reg_y(7) $ (reg_k0(7) $ (((reg_x(31) & reg_x(6)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(31),
+	datab => reg_y(7),
+	datac => reg_x(6),
+	datad => reg_k0(7),
+	combout => \u_round|x_out[7]~7_combout\);
+
+-- Location: LCCOMB_X28_Y23_N12
+\u_round|x_out[7]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(7) = reg_x(5) $ (\u_round|x_out[7]~7_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(5),
+	datad => \u_round|x_out[7]~7_combout\,
+	combout => \u_round|x_out\(7));
+
+-- Location: IOIBUF_X18_Y0_N8
+\plaintext[39]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(39),
+	o => \plaintext[39]~input_o\);
+
+-- Location: FF_X28_Y23_N13
+\reg_x[7]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(7),
+	asdata => \plaintext[39]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(7));
+
+-- Location: LCCOMB_X32_Y23_N10
+\u_round|x_out[15]~15\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[15]~15_combout\ = reg_y(15) $ (reg_k0(15) $ (((reg_x(14) & reg_x(7)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011000111100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(14),
+	datab => reg_y(15),
+	datac => reg_k0(15),
+	datad => reg_x(7),
+	combout => \u_round|x_out[15]~15_combout\);
+
+-- Location: LCCOMB_X32_Y23_N26
+\u_round|x_out[15]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(15) = reg_x(13) $ (\u_round|x_out[15]~15_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(13),
+	datad => \u_round|x_out[15]~15_combout\,
+	combout => \u_round|x_out\(15));
+
+-- Location: IOIBUF_X25_Y0_N15
+\plaintext[47]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(47),
+	o => \plaintext[47]~input_o\);
+
+-- Location: FF_X32_Y23_N27
+\reg_x[15]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(15),
+	asdata => \plaintext[47]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(15));
+
+-- Location: LCCOMB_X38_Y24_N20
+\u_round|x_out[17]~17\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[17]~17_combout\ = reg_y(17) $ (reg_k0(17) $ (((reg_x(16) & reg_x(9)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001100110",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(17),
+	datab => reg_k0(17),
+	datac => reg_x(16),
+	datad => reg_x(9),
+	combout => \u_round|x_out[17]~17_combout\);
+
+-- Location: LCCOMB_X38_Y24_N28
+\u_round|x_out[17]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(17) = reg_x(15) $ (\u_round|x_out[17]~17_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(15),
+	datad => \u_round|x_out[17]~17_combout\,
+	combout => \u_round|x_out\(17));
+
+-- Location: IOIBUF_X45_Y34_N8
+\plaintext[49]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(49),
+	o => \plaintext[49]~input_o\);
+
+-- Location: FF_X38_Y24_N29
+\reg_x[17]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(17),
+	asdata => \plaintext[49]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(17));
+
+-- Location: LCCOMB_X38_Y24_N14
+\reg_y~19\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~19_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(19)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[19]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[19]~input_o\,
+	datab => reg_x(19),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~19_combout\);
+
+-- Location: FF_X38_Y24_N15
+\reg_y[19]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~19_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(19));
+
+-- Location: LCCOMB_X38_Y24_N12
+\u_round|x_out[19]~19\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[19]~19_combout\ = reg_k0(19) $ (reg_y(19) $ (((reg_x(18) & reg_x(11)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001100110",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(19),
+	datab => reg_y(19),
+	datac => reg_x(18),
+	datad => reg_x(11),
+	combout => \u_round|x_out[19]~19_combout\);
+
+-- Location: LCCOMB_X38_Y24_N16
+\u_round|x_out[19]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(19) = reg_x(17) $ (\u_round|x_out[19]~19_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(17),
+	datad => \u_round|x_out[19]~19_combout\,
+	combout => \u_round|x_out\(19));
+
+-- Location: IOIBUF_X49_Y34_N1
+\plaintext[51]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(51),
+	o => \plaintext[51]~input_o\);
+
+-- Location: FF_X38_Y24_N17
+\reg_x[19]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(19),
+	asdata => \plaintext[51]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(19));
+
+-- Location: LCCOMB_X32_Y23_N6
+\u_round|x_out[21]~21\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[21]~21_combout\ = reg_y(21) $ (reg_k0(21) $ (((reg_x(13) & reg_x(20)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001010101101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(21),
+	datab => reg_x(13),
+	datac => reg_x(20),
+	datad => reg_k0(21),
+	combout => \u_round|x_out[21]~21_combout\);
+
+-- Location: LCCOMB_X31_Y23_N10
+\u_round|x_out[21]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(21) = reg_x(19) $ (\u_round|x_out[21]~21_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(19),
+	datad => \u_round|x_out[21]~21_combout\,
+	combout => \u_round|x_out\(21));
+
+-- Location: IOIBUF_X34_Y0_N1
+\plaintext[53]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(53),
+	o => \plaintext[53]~input_o\);
+
+-- Location: FF_X31_Y23_N11
+\reg_x[21]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(21),
+	asdata => \plaintext[53]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(21));
+
+-- Location: LCCOMB_X30_Y24_N16
+\u_round|x_out[29]~29\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[29]~29_combout\ = reg_k0(29) $ (reg_y(29) $ (((reg_x(21) & reg_x(28)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001100110",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_k0(29),
+	datab => reg_y(29),
+	datac => reg_x(21),
+	datad => reg_x(28),
+	combout => \u_round|x_out[29]~29_combout\);
+
+-- Location: LCCOMB_X30_Y24_N26
+\u_round|x_out[29]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(29) = reg_x(27) $ (\u_round|x_out[29]~29_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(27),
+	datad => \u_round|x_out[29]~29_combout\,
+	combout => \u_round|x_out\(29));
+
+-- Location: IOIBUF_X27_Y0_N15
+\plaintext[61]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(61),
+	o => \plaintext[61]~input_o\);
+
+-- Location: FF_X30_Y24_N27
+\reg_x[29]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(29),
+	asdata => \plaintext[61]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(29));
+
+-- Location: IOIBUF_X16_Y34_N15
+\plaintext[31]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(31),
+	o => \plaintext[31]~input_o\);
+
+-- Location: LCCOMB_X29_Y23_N14
+\reg_y~31\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~31_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(31))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[31]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(31),
+	datac => \plaintext[31]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~31_combout\);
+
+-- Location: FF_X29_Y23_N15
+\reg_y[31]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~31_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(31));
+
+-- Location: LCCOMB_X29_Y23_N10
+\u_round|x_out[31]~31\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[31]~31_combout\ = reg_y(31) $ (reg_k0(31) $ (((reg_x(30) & reg_x(23)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011000111100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(30),
+	datab => reg_y(31),
+	datac => reg_k0(31),
+	datad => reg_x(23),
+	combout => \u_round|x_out[31]~31_combout\);
+
+-- Location: LCCOMB_X29_Y23_N28
+\u_round|x_out[31]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(31) = reg_x(29) $ (\u_round|x_out[31]~31_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(29),
+	datad => \u_round|x_out[31]~31_combout\,
+	combout => \u_round|x_out\(31));
+
+-- Location: IOIBUF_X14_Y0_N15
+\plaintext[63]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(63),
+	o => \plaintext[63]~input_o\);
+
+-- Location: FF_X29_Y23_N29
+\reg_x[31]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(31),
+	asdata => \plaintext[63]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(31));
+
+-- Location: LCCOMB_X29_Y23_N12
+\u_round|x_out[0]~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[0]~0_combout\ = reg_y(0) $ (reg_k0(0) $ (((reg_x(31) & reg_x(24)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001011001011010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(0),
+	datab => reg_x(31),
+	datac => reg_k0(0),
+	datad => reg_x(24),
+	combout => \u_round|x_out[0]~0_combout\);
+
+-- Location: LCCOMB_X29_Y23_N8
+\u_round|x_out[0]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(0) = reg_x(30) $ (\u_round|x_out[0]~0_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0101010110101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(30),
+	datad => \u_round|x_out[0]~0_combout\,
+	combout => \u_round|x_out\(0));
+
+-- Location: IOIBUF_X1_Y34_N8
+\plaintext[32]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(32),
+	o => \plaintext[32]~input_o\);
+
+-- Location: FF_X29_Y23_N9
+\reg_x[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(0),
+	asdata => \plaintext[32]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(0));
+
+-- Location: IOIBUF_X27_Y0_N8
+\plaintext[0]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(0),
+	o => \plaintext[0]~input_o\);
+
+-- Location: LCCOMB_X29_Y23_N30
+\reg_y~0\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~0_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(0))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[0]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(0),
+	datac => \plaintext[0]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~0_combout\);
+
+-- Location: FF_X29_Y23_N31
+\reg_y[0]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~0_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(0));
+
+-- Location: IOIBUF_X0_Y13_N15
+\plaintext[3]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(3),
+	o => \plaintext[3]~input_o\);
+
+-- Location: LCCOMB_X28_Y23_N20
+\reg_y~3\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~3_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(3)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[3]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \plaintext[3]~input_o\,
+	datac => reg_x(3),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~3_combout\);
+
+-- Location: FF_X28_Y23_N21
+\reg_y[3]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~3_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(3));
+
+-- Location: IOIBUF_X14_Y0_N22
+\plaintext[4]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(4),
+	o => \plaintext[4]~input_o\);
+
+-- Location: LCCOMB_X28_Y23_N6
+\reg_y~4\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~4_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(4))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[4]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1011101110001000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(4),
+	datab => \u_ctrl|state.INICIO~q\,
+	datad => \plaintext[4]~input_o\,
+	combout => \reg_y~4_combout\);
+
+-- Location: FF_X28_Y23_N7
+\reg_y[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~4_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(4));
+
+-- Location: LCCOMB_X28_Y23_N26
+\reg_y~6\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~6_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(6)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[6]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[6]~input_o\,
+	datab => reg_x(6),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~6_combout\);
+
+-- Location: FF_X28_Y23_N27
+\reg_y[6]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~6_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(6));
+
+-- Location: IOIBUF_X53_Y19_N8
+\plaintext[10]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(10),
+	o => \plaintext[10]~input_o\);
+
+-- Location: LCCOMB_X31_Y23_N26
+\reg_y~10\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~10_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(10)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[10]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \plaintext[10]~input_o\,
+	datac => reg_x(10),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~10_combout\);
+
+-- Location: FF_X31_Y23_N27
+\reg_y[10]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~10_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(10));
+
+-- Location: LCCOMB_X32_Y23_N20
+\u_round|x_out[14]~14\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[14]~14_combout\ = reg_y(14) $ (reg_k0(14) $ (((reg_x(6) & reg_x(13)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(6),
+	datab => reg_y(14),
+	datac => reg_x(13),
+	datad => reg_k0(14),
+	combout => \u_round|x_out[14]~14_combout\);
+
+-- Location: LCCOMB_X32_Y23_N24
+\u_round|x_out[14]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(14) = reg_x(12) $ (\u_round|x_out[14]~14_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(12),
+	datad => \u_round|x_out[14]~14_combout\,
+	combout => \u_round|x_out\(14));
+
+-- Location: IOIBUF_X38_Y0_N8
+\plaintext[46]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(46),
+	o => \plaintext[46]~input_o\);
+
+-- Location: FF_X32_Y23_N25
+\reg_x[14]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(14),
+	asdata => \plaintext[46]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(14));
+
+-- Location: LCCOMB_X32_Y23_N8
+\reg_y~14\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~14_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(14)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[14]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101000001010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[14]~input_o\,
+	datac => \u_ctrl|state.INICIO~q\,
+	datad => reg_x(14),
+	combout => \reg_y~14_combout\);
+
+-- Location: FF_X32_Y23_N9
+\reg_y[14]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~14_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(14));
+
+-- Location: IOIBUF_X43_Y0_N1
+\plaintext[17]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(17),
+	o => \plaintext[17]~input_o\);
+
+-- Location: LCCOMB_X38_Y24_N6
+\reg_y~17\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~17_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(17))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[17]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(17),
+	datac => \plaintext[17]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~17_combout\);
+
+-- Location: FF_X38_Y24_N7
+\reg_y[17]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~17_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(17));
+
+-- Location: IOIBUF_X34_Y34_N1
+\plaintext[21]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(21),
+	o => \plaintext[21]~input_o\);
+
+-- Location: LCCOMB_X32_Y23_N30
+\reg_y~21\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~21_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(21))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[21]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1101100011011000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datab => reg_x(21),
+	datac => \plaintext[21]~input_o\,
+	combout => \reg_y~21_combout\);
+
+-- Location: FF_X32_Y23_N31
+\reg_y[21]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~21_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(21));
+
+-- Location: IOIBUF_X49_Y34_N8
+\plaintext[22]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(22),
+	o => \plaintext[22]~input_o\);
+
+-- Location: LCCOMB_X34_Y23_N24
+\u_round|x_out[22]~22\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[22]~22_combout\ = reg_y(22) $ (reg_k0(22) $ (((reg_x(21) & reg_x(14)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001001101101100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_x(21),
+	datab => reg_y(22),
+	datac => reg_x(14),
+	datad => reg_k0(22),
+	combout => \u_round|x_out[22]~22_combout\);
+
+-- Location: LCCOMB_X34_Y23_N26
+\u_round|x_out[22]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(22) = reg_x(20) $ (\u_round|x_out[22]~22_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(20),
+	datad => \u_round|x_out[22]~22_combout\,
+	combout => \u_round|x_out\(22));
+
+-- Location: IOIBUF_X53_Y11_N8
+\plaintext[54]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(54),
+	o => \plaintext[54]~input_o\);
+
+-- Location: FF_X34_Y23_N27
+\reg_x[22]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(22),
+	asdata => \plaintext[54]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(22));
+
+-- Location: LCCOMB_X34_Y23_N18
+\reg_y~22\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~22_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(22)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[22]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111000011001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => \plaintext[22]~input_o\,
+	datac => reg_x(22),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~22_combout\);
+
+-- Location: FF_X34_Y23_N19
+\reg_y[22]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~22_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(22));
+
+-- Location: IOIBUF_X0_Y11_N1
+\plaintext[25]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(25),
+	o => \plaintext[25]~input_o\);
+
+-- Location: LCCOMB_X29_Y23_N22
+\reg_y~25\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~25_combout\ = (\u_ctrl|state.INICIO~q\ & (reg_x(25))) # (!\u_ctrl|state.INICIO~q\ & ((\plaintext[25]~input_o\)))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110011110000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(25),
+	datac => \plaintext[25]~input_o\,
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~25_combout\);
+
+-- Location: FF_X29_Y23_N23
+\reg_y[25]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~25_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(25));
+
+-- Location: IOIBUF_X18_Y34_N22
+\plaintext[26]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(26),
+	o => \plaintext[26]~input_o\);
+
+-- Location: LCCOMB_X30_Y24_N22
+\reg_y~26\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~26_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(26)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[26]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1111101001010000",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \u_ctrl|state.INICIO~q\,
+	datac => \plaintext[26]~input_o\,
+	datad => reg_x(26),
+	combout => \reg_y~26_combout\);
+
+-- Location: FF_X30_Y24_N23
+\reg_y[26]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~26_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(26));
+
+-- Location: LCCOMB_X30_Y24_N6
+\reg_y~28\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \reg_y~28_combout\ = (\u_ctrl|state.INICIO~q\ & ((reg_x(28)))) # (!\u_ctrl|state.INICIO~q\ & (\plaintext[28]~input_o\))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1100110010101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => \plaintext[28]~input_o\,
+	datab => reg_x(28),
+	datad => \u_ctrl|state.INICIO~q\,
+	combout => \reg_y~28_combout\);
+
+-- Location: FF_X30_Y24_N7
+\reg_y[28]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \reg_y~28_combout\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_y(28));
+
+-- Location: LCCOMB_X28_Y23_N28
+\u_round|x_out[4]~4\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out[4]~4_combout\ = reg_y(4) $ (reg_k0(4) $ (((reg_x(3) & reg_x(28)))))
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "1001010101101010",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	dataa => reg_y(4),
+	datab => reg_x(3),
+	datac => reg_x(28),
+	datad => reg_k0(4),
+	combout => \u_round|x_out[4]~4_combout\);
+
+-- Location: LCCOMB_X28_Y23_N30
+\u_round|x_out[4]\ : cycloneiii_lcell_comb
+-- Equation(s):
+-- \u_round|x_out\(4) = reg_x(2) $ (\u_round|x_out[4]~4_combout\)
+
+-- pragma translate_off
+GENERIC MAP (
+	lut_mask => "0011001111001100",
+	sum_lutc_input => "datac")
+-- pragma translate_on
+PORT MAP (
+	datab => reg_x(2),
+	datad => \u_round|x_out[4]~4_combout\,
+	combout => \u_round|x_out\(4));
+
+-- Location: IOIBUF_X0_Y15_N1
+\plaintext[36]~input\ : cycloneiii_io_ibuf
+-- pragma translate_off
+GENERIC MAP (
+	bus_hold => "false",
+	simulate_z_as => "z")
+-- pragma translate_on
+PORT MAP (
+	i => ww_plaintext(36),
+	o => \plaintext[36]~input_o\);
+
+-- Location: FF_X28_Y23_N31
+\reg_x[4]\ : dffeas
+-- pragma translate_off
+GENERIC MAP (
+	is_wysiwyg => "true",
+	power_up => "low")
+-- pragma translate_on
+PORT MAP (
+	clk => \clk~inputclkctrl_outclk\,
+	d => \u_round|x_out\(4),
+	asdata => \plaintext[36]~input_o\,
+	clrn => \ALT_INV_rst~inputclkctrl_outclk\,
+	sload => \u_ctrl|ALT_INV_state.INICIO~q\,
+	ena => \u_ctrl|ALT_INV_state.PRONTO~q\,
+	devclrn => ww_devclrn,
+	devpor => ww_devpor,
+	q => reg_x(4));
+
+ww_ciphertext(0) <= \ciphertext[0]~output_o\;
+
+ww_ciphertext(1) <= \ciphertext[1]~output_o\;
+
+ww_ciphertext(2) <= \ciphertext[2]~output_o\;
+
+ww_ciphertext(3) <= \ciphertext[3]~output_o\;
+
+ww_ciphertext(4) <= \ciphertext[4]~output_o\;
+
+ww_ciphertext(5) <= \ciphertext[5]~output_o\;
+
+ww_ciphertext(6) <= \ciphertext[6]~output_o\;
+
+ww_ciphertext(7) <= \ciphertext[7]~output_o\;
+
+ww_ciphertext(8) <= \ciphertext[8]~output_o\;
+
+ww_ciphertext(9) <= \ciphertext[9]~output_o\;
+
+ww_ciphertext(10) <= \ciphertext[10]~output_o\;
+
+ww_ciphertext(11) <= \ciphertext[11]~output_o\;
+
+ww_ciphertext(12) <= \ciphertext[12]~output_o\;
+
+ww_ciphertext(13) <= \ciphertext[13]~output_o\;
+
+ww_ciphertext(14) <= \ciphertext[14]~output_o\;
+
+ww_ciphertext(15) <= \ciphertext[15]~output_o\;
+
+ww_ciphertext(16) <= \ciphertext[16]~output_o\;
+
+ww_ciphertext(17) <= \ciphertext[17]~output_o\;
+
+ww_ciphertext(18) <= \ciphertext[18]~output_o\;
+
+ww_ciphertext(19) <= \ciphertext[19]~output_o\;
+
+ww_ciphertext(20) <= \ciphertext[20]~output_o\;
+
+ww_ciphertext(21) <= \ciphertext[21]~output_o\;
+
+ww_ciphertext(22) <= \ciphertext[22]~output_o\;
+
+ww_ciphertext(23) <= \ciphertext[23]~output_o\;
+
+ww_ciphertext(24) <= \ciphertext[24]~output_o\;
+
+ww_ciphertext(25) <= \ciphertext[25]~output_o\;
+
+ww_ciphertext(26) <= \ciphertext[26]~output_o\;
+
+ww_ciphertext(27) <= \ciphertext[27]~output_o\;
+
+ww_ciphertext(28) <= \ciphertext[28]~output_o\;
+
+ww_ciphertext(29) <= \ciphertext[29]~output_o\;
+
+ww_ciphertext(30) <= \ciphertext[30]~output_o\;
+
+ww_ciphertext(31) <= \ciphertext[31]~output_o\;
+
+ww_ciphertext(32) <= \ciphertext[32]~output_o\;
+
+ww_ciphertext(33) <= \ciphertext[33]~output_o\;
+
+ww_ciphertext(34) <= \ciphertext[34]~output_o\;
+
+ww_ciphertext(35) <= \ciphertext[35]~output_o\;
+
+ww_ciphertext(36) <= \ciphertext[36]~output_o\;
+
+ww_ciphertext(37) <= \ciphertext[37]~output_o\;
+
+ww_ciphertext(38) <= \ciphertext[38]~output_o\;
+
+ww_ciphertext(39) <= \ciphertext[39]~output_o\;
+
+ww_ciphertext(40) <= \ciphertext[40]~output_o\;
+
+ww_ciphertext(41) <= \ciphertext[41]~output_o\;
+
+ww_ciphertext(42) <= \ciphertext[42]~output_o\;
+
+ww_ciphertext(43) <= \ciphertext[43]~output_o\;
+
+ww_ciphertext(44) <= \ciphertext[44]~output_o\;
+
+ww_ciphertext(45) <= \ciphertext[45]~output_o\;
+
+ww_ciphertext(46) <= \ciphertext[46]~output_o\;
+
+ww_ciphertext(47) <= \ciphertext[47]~output_o\;
+
+ww_ciphertext(48) <= \ciphertext[48]~output_o\;
+
+ww_ciphertext(49) <= \ciphertext[49]~output_o\;
+
+ww_ciphertext(50) <= \ciphertext[50]~output_o\;
+
+ww_ciphertext(51) <= \ciphertext[51]~output_o\;
+
+ww_ciphertext(52) <= \ciphertext[52]~output_o\;
+
+ww_ciphertext(53) <= \ciphertext[53]~output_o\;
+
+ww_ciphertext(54) <= \ciphertext[54]~output_o\;
+
+ww_ciphertext(55) <= \ciphertext[55]~output_o\;
+
+ww_ciphertext(56) <= \ciphertext[56]~output_o\;
+
+ww_ciphertext(57) <= \ciphertext[57]~output_o\;
+
+ww_ciphertext(58) <= \ciphertext[58]~output_o\;
+
+ww_ciphertext(59) <= \ciphertext[59]~output_o\;
+
+ww_ciphertext(60) <= \ciphertext[60]~output_o\;
+
+ww_ciphertext(61) <= \ciphertext[61]~output_o\;
+
+ww_ciphertext(62) <= \ciphertext[62]~output_o\;
+
+ww_ciphertext(63) <= \ciphertext[63]~output_o\;
+
+ww_done <= \done~output_o\;
+END structure;
+
+
