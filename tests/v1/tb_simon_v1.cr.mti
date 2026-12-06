@@ -1,0 +1,35 @@
+Z:/simon-64-128/src/vhdl/simon_round.vhd {1 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_round.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Compiling entity simon_round
+-- Compiling architecture rtl of simon_round
+
+} {} {}} Z:/simon-64-128/src/vhdl/simon_key_step.vhd {1 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_key_step.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Compiling entity simon_key_step
+-- Compiling architecture rtl of simon_key_step
+
+} {} {}} Z:/simon-64-128/src/vhdl/simon_top_v1.vhd {1 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_top_v1.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity simon_top_v1
+-- Compiling architecture structural of simon_top_v1
+
+} {} {}} Z:/simon-64-128/src/vhdl/simon_ctrl.vhd {1 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_ctrl.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity simon_ctrl
+-- Compiling architecture rtl of simon_ctrl
+
+} {} {}}

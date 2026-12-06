@@ -1,0 +1,31 @@
+Z:/simon-64-128/src/vhdl/simon_key_step.vhd {0 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_key_step.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+** Error: (vcom-19) Failed to access library 'work' at "work".
+
+No such file or directory. (errno = ENOENT)
+
+} {3.0 4.0} {}} Z:/simon-64-128/src/vhdl/simon_round.vhd {0 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_round.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+** Error: (vcom-19) Failed to access library 'work' at "work".
+
+No such file or directory. (errno = ENOENT)
+
+} {3.0 4.0} {}} Z:/simon-64-128/src/vhdl/tb_simon_v1.vhd {0 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/tb_simon_v1.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+** Error: (vcom-19) Failed to access library 'work' at "work".
+
+No such file or directory. (errno = ENOENT)
+
+} {3.0 4.0} {}} Z:/simon-64-128/src/vhdl/simon_top_v1.vhd {0 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_top_v1.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+** Error: (vcom-19) Failed to access library 'work' at "work".
+
+No such file or directory. (errno = ENOENT)
+
+} {3.0 4.0} {}} Z:/simon-64-128/src/vhdl/simon_ctrl.vhd {0 {vcom -work work -2008 -explicit Z:/simon-64-128/src/vhdl/simon_ctrl.vhd
+Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+** Error: (vcom-19) Failed to access library 'work' at "work".
+
+No such file or directory. (errno = ENOENT)
+
+} {3.0 4.0} {}}
