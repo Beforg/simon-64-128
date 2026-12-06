@@ -45,13 +45,14 @@ architecture structural of simon_v4 is
     ----------------------------------------------------------------------------
     constant SIMON_Z3 : std_logic_vector(63 downto 0) := x"FC2CE51207A635DB";
 
-    type word32_data_t is array (0 to 44) of std_logic_vector(31 downto 0);
-    type word32_key_t  is array (0 to 43) of std_logic_vector(31 downto 0);
+    type word32_reg_t  is array (1 to 44) of std_logic_vector(31 downto 0);
     type word32_comb_t is array (0 to 43) of std_logic_vector(31 downto 0);
 
-    signal x_pipe, y_pipe             : word32_data_t;
-    signal k3_pipe, k2_pipe           : word32_key_t;
-    signal k1_pipe, k0_pipe           : word32_key_t;
+    signal x_pipe, y_pipe             : word32_reg_t;
+    signal x_in_s, y_in_s             : word32_comb_t;
+
+    signal k3_pipe, k2_pipe           : word32_comb_t;
+    signal k1_pipe, k0_pipe           : word32_comb_t;
 
     signal c_x, c_y                   : word32_comb_t;
     signal c_k3, c_k2, c_k1, c_k0     : word32_comb_t;
@@ -60,8 +61,13 @@ architecture structural of simon_v4 is
     signal v_pipe                     : std_logic_vector(1 to 44);
 begin
     ----------------------------------------------------------------------------
-    x_pipe(0) <= plaintext(63 downto 32);
-    y_pipe(0) <= plaintext(31 downto 0);
+    x_in_s(0) <= plaintext(63 downto 32);
+    y_in_s(0) <= plaintext(31 downto 0);
+
+    gen_wires : for i in 1 to 43 generate
+        x_in_s(i) <= x_pipe(i);
+        y_in_s(i) <= y_pipe(i);
+    end generate gen_wires;
 
     ----------------------------------------------------------------------------
     gen_pipeline : for i in 0 to 43 generate
@@ -81,8 +87,8 @@ begin
 
         u_round : simon_round
             port map (
-                x_in      => x_pipe(i),
-                y_in      => y_pipe(i),
+                x_in      => x_in_s(i),
+                y_in      => y_in_s(i),
                 round_key => c_rk(i),
                 x_out     => c_x(i),
                 y_out     => c_y(i)
