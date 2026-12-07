@@ -1,0 +1,59 @@
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+Fitter Resource Usage Summary
+
+Resource,Usage
+Total logic elements,"825 / 24,624 ( 3 % )"
+    -- Combinational with no register,626
+    -- Register only,86
+    -- Combinational with a register,113
+,
+Logic element usage by number of LUT inputs,
+    -- 4 input functions,556
+    -- 3 input functions,88
+    -- <=2 input functions,95
+    -- Register only,86
+,
+Logic elements by mode,
+    -- normal mode,739
+    -- arithmetic mode,0
+,
+Total registers*  ,"199 / 25,629 ( < 1 % )"
+    -- Dedicated logic registers,"199 / 24,624 ( < 1 % )"
+    -- I/O registers,"0 / 1,005 ( 0 % )"
+,
+Total LABs:  partially or completely used,"61 / 1,539 ( 4 % )"
+Virtual pins,0
+I/O pins,167 / 216 ( 77 % )
+    -- Clock pins ,5 / 8 ( 63 % )
+    -- Dedicated input pins ,0 / 9 ( 0 % )
+ , 
+Global signals ,2
+M9Ks,0 / 66 ( 0 % )
+Total block memory bits,"0 / 608,256 ( 0 % )"
+Total block memory implementation bits,"0 / 608,256 ( 0 % )"
+Embedded Multiplier 9-bit elements,0 / 132 ( 0 % )
+PLLs,0 / 4 ( 0 % )
+Global clocks,2 / 20 ( 10 % )
+JTAGs,0 / 1 ( 0 % )
+CRC blocks,0 / 1 ( 0 % )
+ASMI blocks,0 / 1 ( 0 % )
+Impedance control blocks,0 / 4 ( 0 % )
+Average interconnect usage (total/H/V),3% / 3% / 3%
+Peak interconnect usage (total/H/V),26% / 24% / 28%
+Maximum fan-out,204
+Highest non-global fan-out,204
+Total fan-out,4119
+Average fan-out,3.01
