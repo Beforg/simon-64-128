@@ -55,7 +55,7 @@ begin
         report "--- INICIANDO TESTE DO SIMON-64/128 (V1 ITERATIVA) ---" severity note;
 
         ----------------------------------------------------------------------------
-        -- Inicialização e Reset
+        -- Reset
         ----------------------------------------------------------------------------
         rst_tb       <= '1';
         start_tb     <= '0';
@@ -63,53 +63,130 @@ begin
         key_addr_tb  <= "00";
         key_in_tb    <= (others => '0');
         plaintext_tb <= (others => '0');
-        wait until rising_edge(clk_tb);
-        wait for 2 ns;
+        wait until rising_edge(clk_tb); wait for 2 ns;
 
         assert (done_tb = '0' and ciphertext_tb = x"0000000000000000")
             report "ERRO: Circuito nao zerou apos o Reset!"
             severity failure;
 
-        report "Reset validado com sucesso." severity note;
-
         ----------------------------------------------------------------------------
-        -- Injetando valores para criptografia
+        -- Vetor 1: SIMON64_128_OFFICIAL
         ----------------------------------------------------------------------------
         rst_tb       <= '0';
         plaintext_tb <= x"656B696C20646E75";
+        key_we_tb    <= '1';
+        key_addr_tb  <= "00"; key_in_tb <= x"03020100"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "01"; key_in_tb <= x"0B0A0908"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "10"; key_in_tb <= x"13121110"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "11"; key_in_tb <= x"1B1A1918"; wait until rising_edge(clk_tb); wait for 2 ns;
 
-        -- Carrga a chave em 4 ciclos
-        key_we_tb <= '1';
-
-        key_addr_tb <= "00"; key_in_tb <= x"03020100"; -- k0
-        wait until rising_edge(clk_tb); wait for 2 ns;
-
-        key_addr_tb <= "01"; key_in_tb <= x"0B0A0908"; -- k1
-        wait until rising_edge(clk_tb); wait for 2 ns;
-
-        key_addr_tb <= "10"; key_in_tb <= x"13121110"; -- k2
-        wait until rising_edge(clk_tb); wait for 2 ns;
-
-        key_addr_tb <= "11"; key_in_tb <= x"1B1A1918"; -- k3
-        wait until rising_edge(clk_tb); wait for 2 ns;
-
-        -- Pulso de start para iniciar as 44 rodadas
         key_we_tb <= '0';
-        start_tb  <= '1';
-        wait until rising_edge(clk_tb); wait for 2 ns;
+        start_tb  <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
         start_tb  <= '0';
 
-        -- Aguarda conclusão
-        wait until done_tb = '1';
-        wait for 2 ns;
-
+        wait until done_tb = '1'; wait for 2 ns;
         assert (ciphertext_tb = x"44C8FC20B9DFA07A")
-            report "[REPROVADO] SIMON64_128_OFFICIAL: ciphertext divergente!"
-            severity error;
-
+            report "[REPROVADO] SIMON64_128_OFFICIAL" severity error;
         if ciphertext_tb = x"44C8FC20B9DFA07A" then
             report "[APROVADO] SIMON64_128_OFFICIAL" severity note;
         end if;
+
+        ----------------------------------------------------------------------------
+        -- Vetor 2: SIMON64_128_ZERO_PLAIN
+        ----------------------------------------------------------------------------
+        rst_tb <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        rst_tb <= '0';
+
+        plaintext_tb <= x"0000000000000000";
+        key_we_tb    <= '1';
+        key_addr_tb  <= "00"; key_in_tb <= x"03020100"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "01"; key_in_tb <= x"0B0A0908"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "10"; key_in_tb <= x"13121110"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "11"; key_in_tb <= x"1B1A1918"; wait until rising_edge(clk_tb); wait for 2 ns;
+
+        key_we_tb <= '0';
+        start_tb  <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        start_tb  <= '0';
+
+        wait until done_tb = '1'; wait for 2 ns;
+        assert (ciphertext_tb = x"97EEB55290AABC32")
+            report "[REPROVADO] SIMON64_128_ZERO_PLAIN" severity error;
+        if ciphertext_tb = x"97EEB55290AABC32" then
+            report "[APROVADO] SIMON64_128_ZERO_PLAIN" severity note;
+        end if;
+
+        ----------------------------------------------------------------------------
+        -- Vetor 3: SIMON64_128_ZERO_KEY
+        ----------------------------------------------------------------------------
+        rst_tb <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        rst_tb <= '0';
+
+        plaintext_tb <= x"656B696C20646E75";
+        key_we_tb    <= '1';
+        key_addr_tb  <= "00"; key_in_tb <= x"00000000"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "01"; key_in_tb <= x"00000000"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "10"; key_in_tb <= x"00000000"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "11"; key_in_tb <= x"00000000"; wait until rising_edge(clk_tb); wait for 2 ns;
+
+        key_we_tb <= '0';
+        start_tb  <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        start_tb  <= '0';
+
+        wait until done_tb = '1'; wait for 2 ns;
+        assert (ciphertext_tb = x"2ADD22B74AAEDAC1")
+            report "[REPROVADO] SIMON64_128_ZERO_KEY" severity error;
+        if ciphertext_tb = x"2ADD22B74AAEDAC1" then
+            report "[APROVADO] SIMON64_128_ZERO_KEY" severity note;
+        end if;
+
+        ----------------------------------------------------------------------------
+        -- Vetor 4: SIMON64_128_ALT_PATTERN
+        ----------------------------------------------------------------------------
+        rst_tb <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        rst_tb <= '0';
+
+        plaintext_tb <= x"55555555AAAAAAAA";
+        key_we_tb    <= '1';
+        key_addr_tb  <= "00"; key_in_tb <= x"55555555"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "01"; key_in_tb <= x"AAAAAAAA"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "10"; key_in_tb <= x"55555555"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "11"; key_in_tb <= x"AAAAAAAA"; wait until rising_edge(clk_tb); wait for 2 ns;
+
+        key_we_tb <= '0';
+        start_tb  <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        start_tb  <= '0';
+
+        wait until done_tb = '1'; wait for 2 ns;
+        assert (ciphertext_tb = x"1FF2AB25B0A01C4A")
+            report "[REPROVADO] SIMON64_128_ALT_PATTERN" severity error;
+        if ciphertext_tb = x"1FF2AB25B0A01C4A" then
+            report "[APROVADO] SIMON64_128_ALT_PATTERN" severity note;
+        end if;
+
+        ----------------------------------------------------------------------------
+        -- Vetor 5: SIMON64_128_RANDOM_1
+        ----------------------------------------------------------------------------
+        rst_tb <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        rst_tb <= '0';
+
+        plaintext_tb <= x"0123456789ABCDEF";
+        key_we_tb    <= '1';
+        key_addr_tb  <= "00"; key_in_tb <= x"9ABCDEF0"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "01"; key_in_tb <= x"12345678"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "10"; key_in_tb <= x"CAFEBABE"; wait until rising_edge(clk_tb); wait for 2 ns;
+        key_addr_tb  <= "11"; key_in_tb <= x"DEADBEEF"; wait until rising_edge(clk_tb); wait for 2 ns;
+
+        key_we_tb <= '0';
+        start_tb  <= '1'; wait until rising_edge(clk_tb); wait for 2 ns;
+        start_tb  <= '0';
+
+        wait until done_tb = '1'; wait for 2 ns;
+        assert (ciphertext_tb = x"3B707D90128C5400")
+            report "[REPROVADO] SIMON64_128_RANDOM_1" severity error;
+        if ciphertext_tb = x"3B707D90128C5400" then
+            report "[APROVADO] SIMON64_128_RANDOM_1" severity note;
+        end if;
+
         report "--- FIM DO TESTE DO SIMON-64/128 (V1) ---" severity note;
         wait;
     end process;
